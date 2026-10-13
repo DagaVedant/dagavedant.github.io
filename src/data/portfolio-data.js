@@ -179,6 +179,26 @@ export const projects = [
     title: "Inventory Management System",
     github: "https://github.com/DagaVedant/Inventory-Management-System",
   },
+  {
+    title: "Helios",
+    github: "https://github.com/DagaVedant/Helios-HackPHS-2026",
+  },
+  {
+    title: "Not Going To Be Late To School",
+    github: "https://github.com/DagaVedant/NotGoingToBeLateToSchool",
+  },
+  {
+    title: "MiniPad",
+    github: "https://github.com/DagaVedant/MiniPad",
+  },
+  {
+    title: "MarioCraft",
+    github: "https://github.com/DagaVedant/MarioCraft",
+  },
+  {
+    title: "SmartBin",
+    github: "https://github.com/DagaVedant/SmartBin",
+  },
 ];
 
 export const education = [
