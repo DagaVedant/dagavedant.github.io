@@ -1,7 +1,6 @@
 import { GitBranch, CircleX, TriangleAlert, Bell, RefreshCw, TerminalSquare } from "lucide-react";
 import { useWorkspace } from "@/lib/workspace";
 import { languageLabel, PROFILE_CONTRIBUTIONS } from "@/lib/files";
-import { useMotion, setMotion } from "@/hooks/useMotion";
 
 const Item = ({ children, title }) => (
   <span
@@ -15,7 +14,6 @@ const Item = ({ children, title }) => (
 
 export default function StatusBar({ panelOpen, onTogglePanel }) {
   const { activeFile } = useWorkspace();
-  const motion = useMotion();
 
   return (
     <footer className="flex h-full select-none items-stretch justify-between bg-vs-statusbar text-vs-statusbar-fg">
@@ -50,15 +48,6 @@ export default function StatusBar({ panelOpen, onTogglePanel }) {
           className="flex h-full items-center gap-[5px] px-2 text-[12px] leading-none text-vs-statusbar-fg transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-white"
         >
           <TerminalSquare className="h-[13px] w-[13px]" strokeWidth={1.8} />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setMotion(!motion)}
-          aria-pressed={motion}
-          className="flex h-full items-center gap-[5px] px-2 text-[12px] leading-none text-vs-statusbar-fg transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-white"
-        >
-          motion: {motion ? "on" : "off"}
         </button>
 
         <span aria-hidden="true" className="hidden h-full items-center px-2 sm:flex">

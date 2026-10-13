@@ -316,10 +316,6 @@
     }
   }
 
-  html[data-motion="off"] .ide-sidebar-host {
-    transition: none;
-  }
-
   /* The panel is a toggle, not a fixed part of the layout, once the screen is
      small enough that it would eat the editor. */
   .ide-root[data-panel="closed"] {
@@ -616,31 +612,6 @@
   }
 }
 
-
-html[data-motion="off"] .reveal {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
-
-html[data-motion="off"] .caret-blink {
-  animation: none;
-}
-
-html[data-motion="off"] .card-i {
-  transition: none;
-}
-
-html[data-motion="off"] .card-i:hover,
-html[data-motion="off"] .card-i:focus-visible {
-  transform: none;
-}
-
-html[data-motion="off"] * {
-  animation-duration: 0.001ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.001ms !important;
-}
 
 @media (pointer: coarse) {
   .vs-row {

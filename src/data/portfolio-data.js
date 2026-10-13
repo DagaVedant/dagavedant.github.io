@@ -179,11 +179,6 @@ export const projects = [
     title: "Inventory Management System",
     github: "https://github.com/DagaVedant/Inventory-Management-System",
   },
-  {
-    title: "Hydroponic Garden",
-    github: "https://github.com/DagaVedant/Hydroponic-Garden",
-    inProgress: true,
-  },
 ];
 
 export const education = [

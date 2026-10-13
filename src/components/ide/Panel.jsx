@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Plus, ChevronDown, SplitSquareHorizontal, Trash2, MoreHorizontal, ChevronUp, X, TriangleAlert } from "lucide-react";
-import { BOOT_LINES } from "./BootSequence";
+import { BOOT_LINES } from "./bootScript";
 
 
 const INERT_TABS = ["Problems", "Output", "Debug Console"];
