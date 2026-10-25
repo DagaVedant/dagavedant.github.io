@@ -86,18 +86,18 @@ ${hobbies.map((h) => `## ${h.label}\n\n${h.description}`).join("\n\n")}
 
 export const nowMd = `# Now
 
-What I'm actually working on, as of August 2026. Starting sophomore year at
-Edison Academy in a couple of weeks.
+What I'm actually working on, as of October 2026. Sophomore year at
+Edison Academy.
 
 ## Building
 
-**Hydroponic Garden.** A vertical tower where the geometry does the work instead
-of the plumbing. Every commercial tower I looked at either runs tubing to each
-level or lets the bottom plants go thirsty, so I'm trying to build one where a
-single pump lifts water to the top and the shape of the part distributes it the
-rest of the way down. Jet splitter, spreader, four spouts, sloped floor, drip
-holes, and the same module repeated all the way down. CAD is still in progress and
-I'm fairly sure the spout angles are wrong.
+**Not Going To Be Late To School.** A bedside alarm clock with nine keys that
+doubles as an ambient info display. It wakes you up by telling your phone to play
+Spotify, and it only lets you snooze three times before you have to type a code
+to shut it up.
+
+**Helios.** A dual-axis solar tracker. It measures the sun's intensity and
+adjusts automatically to keep the panel at maximum efficiency. Built for HackPHS.
 
 **StudyBuddy.** You upload a worksheet you have already done, mark the questions
 you got wrong, and it gives you back a record of what you actually know rather
@@ -128,7 +128,7 @@ phone home for help.
 
 Teaching IoT at the Robbinsville 4-H Innovation Club, and playing JV tennis.
 
-_Updated August 2026._
+_Updated October 2026._
 `;
 
 export const usesMd = `# Uses
@@ -181,7 +181,7 @@ instead of guessing.
 
 - **Raspberry Pi**. The garden monitor lives on one, running two models at once.
 - **Arduino**. Sensors, and most of what I teach at the 4-H lab.
-- **Onshape** and a 3D printer, for the hydroponic tower.
+- **Onshape** and a 3D printer.
 - A breadboard, a soldering iron, and a drawer of parts that used to be something
   else. There is an inventory system on this site specifically because I lost
   track of that drawer.
