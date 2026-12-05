@@ -19,9 +19,9 @@ const schema = {
 
 const components = {
   h1: ({ children }) => (
-    <h1 className="mb-4 mt-8 border-b border-gh-border pb-2 text-[26px] font-semibold leading-tight text-gh-fg first:mt-0">
+    <h2 className="mb-4 mt-8 border-b border-gh-border pb-2 text-[26px] font-semibold leading-tight text-gh-fg first:mt-0">
       {children}
-    </h1>
+    </h2>
   ),
   h2: ({ children }) => (
     <h2 className="mb-3 mt-7 border-b border-gh-border pb-2 text-[20px] font-semibold text-gh-fg">

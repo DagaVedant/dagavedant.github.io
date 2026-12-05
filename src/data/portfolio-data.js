@@ -38,22 +38,7 @@ export const personal = {
 };
 
 export const taglineParts = [
-  { text: "Building across " },
-  { text: "AI/ML" },
-  { text: ", " },
-  { text: "full-stack" },
-  { text: ", and " },
-  { text: "IoT" },
-];
-
-export const rotatingWords = [
-  "Builder",
-  "AI Engineer",
-  "ML Developer",
-  "Full-Stack Dev",
-  "IoT Tinkerer",
-  "Problem Solver",
-  "Innovator",
+  { text: "Teaching IoT at 4-H and building hospital digital twins." },
 ];
 
 export const contactLinks = [
@@ -83,32 +68,26 @@ export const contactLinks = [
   },
 ];
 
-export const aboutBio = `I'm always building something, that's kind of just my whole thing. Mostly AI/ML, full-stack, and IoT, and I'm constantly picking up new tools because there's always something new worth messing with.`;
+export const aboutBio = `I'm always building something. Mostly AI/ML, full-stack, and IoT, and I'm constantly picking up new tools because there's always something new worth messing with.`;
 
 export const aboutHighlights = [
   {
     icon: Brain,
     title: "AI & Machine Learning",
     description:
-      "I build deep learning models, everything from LSTMs and Transformers for finance to CNNs that read handwriting, plus NLP pipelines.",
+      "I work with LSTMs and Transformers for finance, CNNs that read handwriting, and NLP pipelines.",
   },
   {
     icon: Zap,
     title: "Full-Stack Development",
     description:
-      "I ship full web apps with React, Node.js, FastAPI, and TypeScript, everything from dashboards to AI-powered platforms.",
+      "I ship full web apps with React, Node.js, FastAPI, and TypeScript.",
   },
   {
     icon: Microscope,
     title: "IoT & Embedded Systems",
     description:
       "I mess around with Arduino and embedded hardware to build connected systems and automate stuff.",
-  },
-  {
-    icon: Lightbulb,
-    title: "Always Shipping",
-    description:
-      "From hospital optimization platforms to random open-source autoclickers, I'm always building something and putting it out there.",
   },
 ];
 
@@ -224,11 +203,11 @@ export const leadershipIntro =
 
 export const leadership = [
   {
-    role: "Secretary & Mentor",
+    role: "Secretary",
     org: "Robbinsville 4-H Innovation Club",
-    period: "2022 - Present",
+    period: "2025 - Present",
     details:
-      "I lead and mentor a team of student teachers, planning lessons and materials, teaching 70+ students, and running outreach at schools, libraries, and senior centers. Also co-designed and co-taught a 6-month IoT curriculum for students in India.",
+      "Previously Head Reporter (2023 - 2025) and Member (2022 - 2023). Teach IoT classes to about 40 students a year (Arduino in 2024-25, ESP32 in 2025-26, Raspberry Pi this year), mentor a team of 6 fellow student teachers, and co-taught a 6-month IoT curriculum over Zoom for students in India.",
     icon: Users,
   },
   {
@@ -236,7 +215,7 @@ export const leadership = [
     org: "4-H Curriculum Redesign",
     period: "2024 - Present",
     details:
-      "Rebuilt the club's teaching framework so lessons actually build on each other, and started a peer-teaching model where older students mentor the new ones.",
+      "Moved lessons from lectures to detailed slideshows, wrote the slideshow structure guide incoming student teachers use, and helped set up peer teaching.",
     icon: BookOpen,
   },
   {
@@ -244,7 +223,7 @@ export const leadership = [
     org: "4-H Summer Learning Program",
     period: "2026 - Present",
     details:
-      "Co-founding a community STEM summer program, building out the curriculum and structure before it kicks off this summer.",
+      "Co-founding a community STEM summer program, building out the curriculum and structure.",
     icon: Lightbulb,
   },
 ];
@@ -253,9 +232,7 @@ export const certifications = [
   {
     title: "Google AI",
     issuer: "Google",
-    kind: "Specialization",
-    
-    
+    kind: "Professional Certificate",
     href: "https://www.coursera.org/account/accomplishments/specialization/BBZERR8S00VY",
     credentialId: "BBZERR8S00VY",
     verified: true,
@@ -263,13 +240,15 @@ export const certifications = [
   {
     title: "Microsoft Python Development",
     issuer: "Microsoft",
-    kind: "Specialization",
-    
-    
-    
+    kind: "Professional Certificate",
     href: "https://www.coursera.org/account/accomplishments/specialization/QAKQDROT86TO",
     credentialId: "QAKQDROT86TO",
     verified: true,
+  },
+  {
+    title: "OSHA 10-Hour General Industry",
+    issuer: "CareerSafe",
+    kind: "Certificate",
   },
 ];
 
@@ -325,20 +304,18 @@ export const recognitions = [
   {
     icon: Star,
     title: "Edison Academy Tech Expo Winner",
-    description: "Won the Edison Academy Tech Expo.",
     year: "2026",
   },
   {
     icon: Activity,
     title: "Best in AI/ML: HackJPS 2026",
     description:
-      "Won Best in AI/ML for PulseFlow-AI, a hospital digital-twin platform that simulates patient flow and predicts bottlenecks.",
+      "Won Best AI/ML Project for PulseFlow-AI, a hospital digital-twin platform that simulates patient flow and predicts bottlenecks.",
     year: "2026",
   },
   {
     icon: Zap,
     title: "Top 10 Overall: MakeNJIT",
-    description: "Finished top 10 overall at the MakeNJIT hackathon.",
     year: "2026",
   },
   {
@@ -346,6 +323,18 @@ export const recognitions = [
     title: "Honorable Mention: ILMUNC",
     description:
       "Recognized at the Ivy League Model United Nations Conference.",
+    year: "2026",
+  },
+  {
+    icon: Star,
+    title: "AP Scholar Award",
+    description: "All 5s.",
+    year: "2026",
+  },
+  {
+    icon: Medal,
+    title: "FBLA Business Achievement Awards",
+    description: "Contributor, Leader, and Advocate levels.",
     year: "2026",
   },
   {

@@ -1,7 +1,4 @@
-import { useMemo } from "react";
-
-
-
+import { useEffect, useMemo, useRef } from "react";
 
 const LEVELS = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"];
 
@@ -20,6 +17,8 @@ function levelFor(count, max) {
 }
 
 export default function ContributionGraph({ days, total, source, weeks = 53, compact = false }) {
+  const scrollerRef = useRef(null);
+
   const { grid, months, max } = useMemo(() => {
     const today = new Date();
     
@@ -63,6 +62,12 @@ export default function ContributionGraph({ days, total, source, weeks = 53, com
     return { grid: cols, months: monthLabels, max: maxCount };
   }, [days, weeks]);
 
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    el.scrollLeft = el.scrollWidth;
+  }, [grid]);
+
   const cell = compact ? 9 : 11;
   const gap = 2;
 
@@ -82,7 +87,7 @@ export default function ContributionGraph({ days, total, source, weeks = 53, com
         </p>
       ) : null}
 
-      <div className="overflow-x-auto pb-1">
+      <div ref={scrollerRef} className="overflow-x-auto pb-1">
         <div style={{ minWidth: grid.length * (cell + gap) }}>
           <div
             aria-hidden="true"

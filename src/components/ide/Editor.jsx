@@ -15,9 +15,13 @@ export default function Editor() {
 
   if (!activeFile) return <Welcome />;
 
+  return <FilePane file={activeFile} />;
+}
+
+export function FilePane({ file }) {
   return (
     <Suspense fallback={<Loading />}>
-      <FileRenderer file={activeFile} />
+      <FileRenderer file={file} />
     </Suspense>
   );
 }

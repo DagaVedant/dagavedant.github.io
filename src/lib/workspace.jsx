@@ -1,5 +1,4 @@
 
-
 import {
   createContext,
   useCallback,
@@ -15,6 +14,27 @@ const STORAGE_KEY = "vd-workspace";
 
 const WorkspaceContext = createContext(null);
 
+function pathForFile(file) {
+  return file.parent ? `${file.parent}/${file.name}` : file.name;
+}
+
+function pathFromHash(hash) {
+  const raw = hash.replace(/^#\/?/, "");
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
+function fileIdFromHash(hash) {
+  const path = pathFromHash(hash);
+  if (!path) return null;
+  for (const file of FILES.values()) {
+    if (pathForFile(file) === path) return file.id;
+  }
+  return undefined;
+}
 
 function readStored() {
   try {
@@ -32,24 +52,117 @@ function readStored() {
   }
 }
 
+const historyIndex = () => window.history.state?.i;
+
 function writeStored(tabs, activeId) {
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ tabs, activeId }));
   } catch {}
 }
 
+function pageUrl(hashPathValue) {
+  const base = window.location.pathname + window.location.search;
+  return hashPathValue ? `${base}#/${hashPathValue}` : base;
+}
+
 export function WorkspaceProvider({ children }) {
   const restored = useRef(readStored()).current;
+  const hashId = useRef(fileIdFromHash(window.location.hash)).current;
+  const hashReady = useRef(false);
 
-  const [tabs, setTabs] = useState(() => restored?.tabs ?? []);
-  const [activeId, setActiveId] = useState(() => restored?.activeId ?? null);
+  const [tabs, setTabs] = useState(() => {
+    const base = restored?.tabs ?? [];
+    if (hashId && !base.includes(hashId)) return [...base, hashId];
+    return base;
+  });
+  const [activeId, setActiveId] = useState(() => {
+    if (hashId) return hashId;
+    return restored?.activeId ?? null;
+  });
 
   
   const [paletteOpen, setPaletteOpen] = useState(false);
 
+  const [nav, setNav] = useState(() => {
+    const i = historyIndex() ?? 0;
+    return { i, max: i };
+  });
+  const navRef = useRef(nav);
+  navRef.current = nav;
+
+  const moveTo = useCallback((i, max) => {
+    navRef.current = { i, max };
+    setNav({ i, max });
+  }, []);
+
+  useEffect(() => {
+    if (historyIndex() === undefined) window.history.replaceState({ i: 0 }, "");
+  }, []);
+
   useEffect(() => {
     writeStored(tabs, activeId);
   }, [tabs, activeId]);
+
+  const activeFile = useMemo(() => (activeId ? getFile(activeId) : null), [activeId]);
+
+  useEffect(() => {
+    document.title = activeFile ? `${activeFile.name} - Vedant Daga` : "Vedant Daga";
+  }, [activeFile]);
+
+  useEffect(() => {
+    const desiredPath = activeFile ? pathForFile(activeFile) : "";
+    const currentPath = pathFromHash(window.location.hash);
+    const parsed = fileIdFromHash(window.location.hash);
+
+    if (desiredPath === currentPath) {
+      hashReady.current = true;
+      return;
+    }
+
+    if (desiredPath === "" && parsed === undefined) {
+      hashReady.current = true;
+      return;
+    }
+
+    const url = pageUrl(desiredPath);
+    if (!hashReady.current) {
+      hashReady.current = true;
+      window.history.replaceState({ i: navRef.current.i }, "", url);
+    } else {
+      const i = navRef.current.i + 1;
+      window.history.pushState({ i }, "", url);
+      moveTo(i, i);
+    }
+  }, [activeFile, moveTo]);
+
+  useEffect(() => {
+    const applyFromUrl = () => {
+      const known = historyIndex();
+      if (known === undefined) {
+        const i = navRef.current.i + 1;
+        window.history.replaceState({ i }, "");
+        moveTo(i, i);
+      } else {
+        moveTo(known, Math.max(navRef.current.max, known));
+      }
+
+      const id = fileIdFromHash(window.location.hash);
+      if (id === undefined) return;
+      if (id) {
+        setTabs((prev) => (prev.includes(id) ? prev : [...prev, id]));
+        setActiveId(id);
+      } else {
+        setActiveId(null);
+      }
+    };
+
+    window.addEventListener("hashchange", applyFromUrl);
+    window.addEventListener("popstate", applyFromUrl);
+    return () => {
+      window.removeEventListener("hashchange", applyFromUrl);
+      window.removeEventListener("popstate", applyFromUrl);
+    };
+  }, [moveTo]);
 
   const open = useCallback((id) => {
     if (!FILES.has(id)) return;
@@ -96,8 +209,6 @@ export function WorkspaceProvider({ children }) {
     [tabs, activeId]
   );
 
-  const activeFile = useMemo(() => (activeId ? getFile(activeId) : null), [activeId]);
-
   const value = useMemo(
     () => ({
       tabs,
@@ -111,8 +222,10 @@ export function WorkspaceProvider({ children }) {
       setActiveId,
       paletteOpen,
       setPaletteOpen,
+      canBack: nav.i > 0,
+      canForward: nav.i < nav.max,
     }),
-    [tabs, activeId, activeFile, open, close, closeAll, closeOthers, cycle, paletteOpen]
+    [tabs, activeId, activeFile, open, close, closeAll, closeOthers, cycle, paletteOpen, nav]
   );
 
   return <WorkspaceContext.Provider value={value}>{children}</WorkspaceContext.Provider>;

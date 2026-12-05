@@ -21,6 +21,7 @@ export const EXT_META = {
   pdf: { color: "#d43a2f", label: "PDF" },
   txt: { color: "#9d9d9d", label: "Plain Text" },
   ino: { color: "#00979c", label: "Arduino" },
+  gd: { color: "#355570", label: "GDScript" },
 };
 
 export const extOf = (name) => name.split(".").pop()?.toLowerCase() ?? "";

@@ -1,13 +1,7 @@
-import { Toaster } from "@/components/ui/toaster"
 import Portfolio from './pages/Portfolio';
 
 function App() {
-  return (
-    <>
-      <Portfolio />
-      <Toaster />
-    </>
-  )
+  return <Portfolio />
 }
 
 export default App

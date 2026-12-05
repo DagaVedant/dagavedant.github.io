@@ -17,7 +17,7 @@ export default function CodeFrame({ lines, renderLine }) {
       <pre className="min-w-0 flex-1 overflow-x-auto whitespace-pre px-2 pb-24 pt-3 text-vs-text">
         <code>
           {lines.map((line, i) => (
-            <div key={i} className="min-h-[20px]">
+            <div key={i} data-line={i + 1} className="min-h-[20px]">
               {renderLine(line, i)}
             </div>
           ))}

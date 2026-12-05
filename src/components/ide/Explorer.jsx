@@ -1,13 +1,19 @@
 import { useState } from "react";
-import { ChevronDown, ChevronRight, MoreHorizontal } from "lucide-react";
+import { MoreHorizontal, Pin } from "lucide-react";
 import { useWorkspace } from "@/lib/workspace";
-import { TREE, WORKSPACE_NAME } from "@/lib/files";
+import { useIde } from "@/lib/ide";
+import { TREE, WORKSPACE_NAME, repoFor } from "@/lib/files";
+import { showSymbol, useSymbols } from "@/lib/editorDom";
+import { relativeTime } from "@/lib/time";
+import { IconButton, SectionHeader, SidePane, Twisty } from "./SidePane";
+import { DropMenu } from "./Menu";
 import FileIcon from "./FileIcon";
-
 
 const indent = (depth) => ({ paddingLeft: `${8 + depth * 12}px` });
 
-function FileRow({ file, depth, isActive, onOpen }) {
+const FOLDERS = TREE.filter((n) => n.kind === "folder").map((n) => n.id);
+
+function FileRow({ file, depth, isActive, pinned, onOpen }) {
   return (
     <button
       type="button"
@@ -19,59 +25,27 @@ function FileRow({ file, depth, isActive, onOpen }) {
     >
       <FileIcon ext={file.ext} className="h-4 w-4 flex-none" />
       <span className="truncate">{file.name}</span>
-      {file.inProgress ? (
-        
-        
-        <span
-          title="In progress"
-          className="ml-auto flex-none pr-1 text-[15px] leading-none text-vs-accent"
-        >
-          •
-        </span>
-      ) : null}
+      <span className="ml-auto flex flex-none items-center gap-1 pr-1">
+        {pinned ? <Pin aria-label="Pinned" className="h-3 w-3 text-vs-descr" /> : null}
+        {file.inProgress ? (
+          <span title="In progress" className="text-[15px] leading-none text-vs-accent">
+            •
+          </span>
+        ) : null}
+      </span>
     </button>
   );
 }
 
-function FolderRow({ node, depth, open, onToggle, children }) {
-  return (
-    <>
-      <button
-        type="button"
-        className="vs-row"
-        style={indent(depth)}
-        onClick={onToggle}
-        aria-expanded={open}
-      >
-        {open ? (
-          <ChevronDown className="h-4 w-4 flex-none text-vs-descr" strokeWidth={1.6} />
-        ) : (
-          <ChevronRight className="h-4 w-4 flex-none text-vs-descr" strokeWidth={1.6} />
-        )}
-        <span className="truncate">{node.name}</span>
-      </button>
-      {open ? children : null}
-    </>
-  );
-}
-
-
-function CollapsedPane({ label }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="flex h-[22px] flex-none cursor-default select-none items-center gap-1 border-t border-vs-border px-2 text-[11px] font-semibold uppercase tracking-[0.04em] text-vs-text/85"
-    >
-      <ChevronRight className="h-4 w-4 text-vs-descr" strokeWidth={1.6} />
-      {label}
-    </div>
-  );
-}
-
 export default function Explorer() {
-  const { activeId, open } = useWorkspace();
+  const { activeId, activeFile, open } = useWorkspace();
+  const ide = useIde();
   const [expanded, setExpanded] = useState(() => new Set(["projects"]));
   const [rootOpen, setRootOpen] = useState(true);
+  const [panes, setPanes] = useState({ outline: false, timeline: false });
+  const [shown, setShown] = useState({ outline: true, timeline: true });
+  const symbols = useSymbols(ide.editorEl);
+  const commits = repoFor(activeFile)?.commits ?? [];
 
   const toggle = (id) =>
     setExpanded((prev) => {
@@ -81,16 +55,43 @@ export default function Explorer() {
       return next;
     });
 
-  return (
-    <aside
-      aria-label="Explorer"
-      className="flex h-full min-h-0 flex-col overflow-hidden border-r border-vs-border bg-vs-chrome"
-    >
-      <div className="flex h-[35px] flex-none items-center justify-between pl-5 pr-2">
-        <span className="t-chrome">Explorer</span>
-        <MoreHorizontal aria-hidden="true" className="h-4 w-4 text-vs-descr" />
-      </div>
+  const flip = (set, key) => set((prev) => ({ ...prev, [key]: !prev[key] }));
 
+  const pinned = (file) => ide.pins.includes(file.repo);
+
+  const menu = [
+    {
+      title: "Collapse Folders",
+      run: () => setExpanded(new Set()),
+    },
+    {
+      title: "Expand Folders",
+      run: () => {
+        setRootOpen(true);
+        setExpanded(new Set(FOLDERS));
+      },
+    },
+    "-",
+    { title: "Outline", checked: shown.outline, run: () => flip(setShown, "outline") },
+    { title: "Timeline", checked: shown.timeline, run: () => flip(setShown, "timeline") },
+  ];
+
+  const row = (file, depth) => (
+    <FileRow
+      key={file.id}
+      file={file}
+      depth={depth}
+      pinned={pinned(file)}
+      isActive={activeId === file.id}
+      onOpen={open}
+    />
+  );
+
+  return (
+    <SidePane
+      title="Explorer"
+      actions={<DropMenu items={menu} trigger={<IconButton label="Explorer actions" icon={MoreHorizontal} />} />}
+    >
       <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden pb-2">
         <button
           type="button"
@@ -99,49 +100,90 @@ export default function Explorer() {
           onClick={() => setRootOpen((v) => !v)}
           aria-expanded={rootOpen}
         >
-          {rootOpen ? (
-            <ChevronDown className="h-4 w-4 flex-none text-vs-descr" strokeWidth={1.6} />
-          ) : (
-            <ChevronRight className="h-4 w-4 flex-none text-vs-descr" strokeWidth={1.6} />
-          )}
+          <Twisty open={rootOpen} />
           <span className="truncate">{WORKSPACE_NAME}</span>
         </button>
 
         {rootOpen
-          ? TREE.map((node) =>
-              node.kind === "folder" ? (
-                <FolderRow
-                  key={node.id}
-                  node={node}
-                  depth={1}
-                  open={expanded.has(node.id)}
-                  onToggle={() => toggle(node.id)}
-                >
-                  {node.children.map((child) => (
-                    <FileRow
-                      key={child.id}
-                      file={child}
-                      depth={2}
-                      isActive={activeId === child.id}
-                      onOpen={open}
-                    />
-                  ))}
-                </FolderRow>
-              ) : (
-                <FileRow
-                  key={node.id}
-                  file={node}
-                  depth={1}
-                  isActive={activeId === node.id}
-                  onOpen={open}
-                />
-              )
-            )
+          ? TREE.map((node) => {
+              if (node.kind !== "folder") return row(node, 1);
+              const isOpen = expanded.has(node.id);
+              const children = [...node.children].sort((a, b) => pinned(b) - pinned(a));
+              return (
+                <div key={node.id}>
+                  <button
+                    type="button"
+                    className="vs-row"
+                    style={indent(1)}
+                    onClick={() => toggle(node.id)}
+                    aria-expanded={isOpen}
+                  >
+                    <Twisty open={isOpen} />
+                    <span className="truncate">{node.name}</span>
+                  </button>
+                  {isOpen ? children.map((child) => row(child, 2)) : null}
+                </div>
+              );
+            })
           : null}
       </div>
 
-      <CollapsedPane label="Outline" />
-      <CollapsedPane label="Timeline" />
-    </aside>
+      {shown.outline ? (
+        <div className="flex max-h-[35%] min-h-0 flex-none flex-col border-t border-vs-border">
+          <SectionHeader title="Outline" open={panes.outline} onToggle={() => flip(setPanes, "outline")} />
+          {panes.outline ? (
+            <div className="min-h-0 overflow-y-auto">
+              {symbols.length ? (
+                symbols.map((symbol, i) => (
+                  <button
+                    key={`${symbol.label}-${i}`}
+                    type="button"
+                    className="vs-row"
+                    style={indent(Math.max(1, symbol.depth - 1))}
+                    title={symbol.label}
+                    onClick={() => {
+                      showSymbol(symbol);
+                      ide.setDrawerOpen(false);
+                    }}
+                  >
+                    <span className="truncate">{symbol.label}</span>
+                  </button>
+                ))
+              ) : (
+                <p className="px-5 py-1 text-[12px] text-vs-descr">No symbols found</p>
+              )}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      {shown.timeline ? (
+        <div className="flex max-h-[35%] min-h-0 flex-none flex-col border-t border-vs-border">
+          <SectionHeader title="Timeline" open={panes.timeline} onToggle={() => flip(setPanes, "timeline")} />
+          {panes.timeline ? (
+            <div className="min-h-0 overflow-y-auto">
+              {commits.length ? (
+                commits.map((c) => (
+                  <a
+                    key={c.sha}
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="vs-row"
+                    style={indent(1)}
+                    title={c.message}
+                  >
+                    <span className="truncate">{c.message}</span>
+                    <span className="ml-auto flex-none text-[11px] text-vs-descr">{relativeTime(c.date)}</span>
+                  </a>
+                ))
+              ) : (
+                <p className="px-5 py-1 text-[12px] text-vs-descr">No timeline information was provided.</p>
+              )}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </SidePane>
   );
 }

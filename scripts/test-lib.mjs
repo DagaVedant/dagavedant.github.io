@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import { findFile, lookup, runCommand } from "../src/lib/shell.js";
+import { NO_ANSWER, answer } from "../src/lib/ask.js";
+import { encodeText, withEol } from "../src/lib/encode.js";
+
+const files = [
+  { id: "about", name: "about.md" },
+  { id: "repo:StudyBuddy", name: "StudyBuddy.py", parent: "projects", repo: "StudyBuddy" },
+];
+const repos = { StudyBuddy: { repo: "StudyBuddy", homepage: "https://example.test", commits: [] } };
+const data = { files, repos, contacts: [], read: () => "one\ntwo" };
+
+assert.equal(findFile("projects\\StudyBuddy.py", files).id, "repo:StudyBuddy");
+assert.equal(findFile("missing", files), null);
+assert.equal(runCommand("cat about.md", data).lines.length, 2);
+assert.deepEqual(runCommand("run studybuddy", data).effect, { type: "url", href: "https://example.test" });
+assert.equal(runCommand("rm -rf /", data).ok, false);
+
+assert.equal(lookup('a.b[0]["c"]', { a: { b: [{ c: 1 }] } }).value, "1");
+assert.equal(lookup("a.constructor", { a: {} }).ok, false);
+assert.equal(lookup("alert(1)", {}).ok, false);
+
+const askData = { repos: [{ repo: "StudyBuddy", htmlUrl: "u", fileId: "repo:StudyBuddy" }], about: "bio" };
+assert.deepEqual(answer("Tell me about StudyBuddy", askData).files, ["repo:StudyBuddy"]);
+assert.equal(answer("zzz", askData).text, NO_ANSWER);
+
+assert.equal(withEol("a\r\nb\nc", "CRLF"), "a\r\nb\r\nc");
+assert.deepEqual([...encodeText("A", "UTF-16 LE")], [0xff, 0xfe, 0x41, 0]);
+assert.deepEqual([...encodeText("A", "UTF-8 with BOM")], [0xef, 0xbb, 0xbf, 0x41]);
+
+console.log("lib tests passed");

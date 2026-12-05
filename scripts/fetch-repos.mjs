@@ -187,6 +187,7 @@ const LANGUAGE_EXT = {
   Java: "java",
   Go: "go",
   Rust: "rs",
+  GDScript: "gd",
 };
 
 const extForLanguage = (language) => LANGUAGE_EXT[language] || "md";
@@ -220,6 +221,7 @@ const EXT_LANG = {
   java: "java",
   go: "go",
   rs: "rust",
+  gd: "gdscript",
 };
 
 const grammarFor = (filename) => {
@@ -319,6 +321,68 @@ function reconstructContributions(allCommitDates) {
   return { total, days, source: "reconstructed" };
 }
 
+const FAILED_CONCLUSIONS = ["failure", "timed_out", "cancelled", "action_required"];
+
+function summariseChecks({ check_runs: runs }) {
+  if (!runs.length) return null;
+  if (runs.some((r) => FAILED_CONCLUSIONS.includes(r.conclusion))) return "failure";
+  return runs.some((r) => r.status !== "completed") ? "pending" : "success";
+}
+
+async function fetchActivity(owner, repo, sha) {
+  if (!TOKEN) return {};
+
+  const soft = (endpoint, shape) =>
+    gh(`/repos/${owner}/${repo}${endpoint}`)
+      .then(shape)
+      .catch((err) => {
+        warn(`    ${endpoint} skipped: ${err.message.split("\n")[0]}`);
+        return undefined;
+      });
+
+  const brief = (item) => ({
+    number: item.number,
+    title: item.title,
+    author: item.user?.login || owner,
+    url: item.html_url,
+  });
+
+  const [issues, pulls, runs, releases, checkStatus] = await Promise.all([
+    soft("/issues?state=all&per_page=30", (list) =>
+      list
+        .filter((i) => !i.pull_request)
+        .map((i) => ({ ...brief(i), state: i.state, date: i.closed_at || i.created_at }))
+    ),
+    soft("/pulls?state=all&per_page=30", (list) =>
+      list.map((p) => ({
+        ...brief(p),
+        state: p.merged_at ? "merged" : p.state,
+        date: p.merged_at || p.closed_at || p.created_at,
+      }))
+    ),
+    soft("/actions/runs?per_page=10", ({ workflow_runs: list }) =>
+      list.map((r) => ({
+        name: r.name,
+        title: r.display_title || r.name,
+        number: r.run_number,
+        status: r.status,
+        conclusion: r.conclusion,
+        branch: r.head_branch,
+        date: r.created_at,
+        url: r.html_url,
+      }))
+    ),
+    soft("/releases?per_page=5", (list) =>
+      list
+        .filter((r) => !r.draft)
+        .map((r) => ({ name: r.name || r.tag_name, date: r.published_at, url: r.html_url }))
+    ),
+    sha ? soft(`/commits/${sha}/check-runs`, summariseChecks) : undefined,
+  ]);
+
+  return { issues, pulls, runs, releases, checkStatus };
+}
+
 /* ------------------------------------------------------------------- repo  */
 
 async function fetchRepo({ owner, repo }, highlighter) {
@@ -339,6 +403,7 @@ async function fetchRepo({ owner, repo }, highlighter) {
     ]);
 
   const totalCommits = await commitTotal(owner, repo, branch, commits.length);
+  const activity = await fetchActivity(owner, repo, commits[0]?.sha);
 
   const totalBytes = Object.values(languages).reduce((a, b) => a + b, 0) || 1;
   const languageBar = Object.entries(languages)
@@ -442,6 +507,8 @@ async function fetchRepo({ owner, repo }, highlighter) {
       languageBar,
       files,
       branchCount: Array.isArray(branches) ? branches.length : 1,
+      branchNames: Array.isArray(branches) ? branches.map((b) => b.name) : undefined,
+      ...activity,
       tagCount: Array.isArray(tags) ? tags.length : 0,
       // GitHub's web UI also counts Co-authored-by trailers here; the REST
       // endpoint counts commit authors only, so this list can be shorter than

@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { X, SplitSquareHorizontal, MoreHorizontal, Play } from "lucide-react";
+import { MoreHorizontal, Play, SplitSquareHorizontal, X } from "lucide-react";
 import { useWorkspace } from "@/lib/workspace";
 import { getFile } from "@/lib/files";
+import { useIde } from "@/lib/ide";
+import { IconButton } from "./SidePane";
+import { DropMenu } from "./Menu";
 import FileIcon from "./FileIcon";
 
-
 export default function TabStrip() {
-  const { tabs, activeId, setActiveId, close } = useWorkspace();
+  const { tabs, activeId, activeFile, setActiveId, close } = useWorkspace();
+  const ide = useIde();
+  const { commands } = ide;
 
   const listRef = useRef(null);
   const tabRefs = useRef(new Map());
@@ -39,7 +43,6 @@ export default function TabStrip() {
     };
   }, [measure]);
 
-  
   useEffect(() => {
     const el = activeId ? tabRefs.current.get(activeId) : null;
     el?.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -81,7 +84,7 @@ export default function TabStrip() {
               onKeyDown={(e) => onKeyDown(e, index)}
               onClick={() => setActiveId(id)}
               onAuxClick={(e) => {
-                if (e.button === 1) close(id); 
+                if (e.button === 1) close(id);
               }}
               className={`group flex h-full min-w-0 max-w-[220px] flex-none cursor-pointer items-center gap-2 border-r border-vs-border pl-3 pr-2 text-[13px] ${
                 isActive
@@ -110,16 +113,30 @@ export default function TabStrip() {
         })}
       </div>
 
-      <div
-        aria-hidden="true"
-        className="flex flex-none items-center gap-3 border-l border-vs-border px-3 text-vs-descr/70"
-      >
-        <Play className="h-4 w-4" strokeWidth={1.4} />
-        <SplitSquareHorizontal className="h-4 w-4" strokeWidth={1.4} />
-        <MoreHorizontal className="h-4 w-4" strokeWidth={1.4} />
+      <div className="flex flex-none items-center gap-1 border-l border-vs-border px-2">
+        <IconButton label="Run active file" icon={Play} disabled={!activeFile} onClick={() => ide.runFile()} />
+        <IconButton
+          label="Split editor right"
+          icon={SplitSquareHorizontal}
+          disabled={!activeFile}
+          onClick={ide.splitEditor}
+          className="max-md:hidden"
+        />
+        <DropMenu
+          items={[
+            commands["file.close"],
+            commands["file.closeOthers"],
+            commands["file.closeAll"],
+            "-",
+            commands["file.copyLink"],
+            commands["file.github"],
+            "-",
+            commands["view.minimap"],
+          ]}
+          trigger={<IconButton label="Editor actions" icon={MoreHorizontal} />}
+        />
       </div>
 
-      
       <span
         aria-hidden="true"
         className="pointer-events-none absolute left-0 top-0 h-[1px] bg-vs-accent"

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
+import { useIde } from "@/lib/ide";
 
 
 
@@ -67,7 +68,12 @@ function computeFolds(lines) {
 }
 
 export default function JsonView({ source }) {
-  const lines = useMemo(() => source.split("\n"), [source]);
+  const { tabSize } = useIde();
+  const lines = useMemo(
+    () => source.replace(/^( +)/gm, (m) => " ".repeat((m.length / 2) * tabSize)).split("\n"),
+    [source, tabSize]
+  );
+  const topLevel = new RegExp(`^ {${tabSize}}"([^"]+)"\\s*:`);
   const folds = useMemo(() => computeFolds(lines), [lines]);
   const [collapsed, setCollapsed] = useState(() => new Set());
 
@@ -123,7 +129,7 @@ export default function JsonView({ source }) {
         <code>
           {lines.map((line, i) =>
             hidden.has(i) ? null : (
-              <div key={i} className="min-h-[20px]">
+              <div key={i} data-line={i + 1} data-symbol={line.match(topLevel)?.[1]} className="min-h-[20px]">
                 <JsonLine text={line} />
                 {collapsed.has(i) ? (
                   <span className="ml-2 rounded-[3px] bg-vs-contrast px-1.5 text-[11px] text-vs-descr">

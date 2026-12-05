@@ -72,7 +72,11 @@ export const credentialsMd = [
   certSection(certificationsInProgress, "In progress"),
   recognitions.length
     ? `## Awards & recognition\n\n${recognitions
-        .map((r) => `### ${r.title}\n\n\`${r.year}\`. ${r.description}`)
+        .map((r) =>
+          r.description
+            ? `### ${r.title}\n\n\`${r.year}\`. ${r.description}`
+            : `### ${r.title}\n\n\`${r.year}\``
+        )
         .join("\n\n")}`
     : "",
 ]
@@ -86,7 +90,7 @@ ${hobbies.map((h) => `## ${h.label}\n\n${h.description}`).join("\n\n")}
 
 export const nowMd = `# Now
 
-What I'm actually working on, as of October 2026. Sophomore year at
+What I'm working on, as of October 2026. Sophomore year at
 Edison Academy.
 
 ## Building
@@ -100,13 +104,13 @@ to shut it up.
 adjusts automatically to keep the panel at maximum efficiency. Built for HackPHS.
 
 **StudyBuddy.** You upload a worksheet you have already done, mark the questions
-you got wrong, and it gives you back a record of what you actually know rather
+you got wrong, and it gives you back a record of what you know rather
 than what you think you know. A vision model pulls the questions out, you confirm
 what it read, and a review queue schedules the ones you missed. After the first
 few worksheets it runs on your own API key or a local Ollama instance.
 
 **PulseFlow-AI.** Hospital operations: patient flow, department capacity and
-staff load, running live over WebSocket with optimisation and simulation
+staff load, running live over WebSocket with optimization and simulation
 underneath. Built it with a team for HackJPS, where it won Best in AI/ML, and
 I have kept working on it since.
 
@@ -116,7 +120,7 @@ I have kept working on it since.
   224 speakers it never saw, which is decent, and I want to know whether the
   misses are a data problem or a feature problem before I touch the architecture.
 - How small a local model can get before it stops being useful on a Pi. The
-  garden monitor runs two at once and I am still not sure that was wise.
+  garden monitor runs two at once.
 
 ## Looking for
 
@@ -133,7 +137,7 @@ _Updated October 2026._
 
 export const usesMd = `# Uses
 
-The tools I actually reach for. Everything here shows up somewhere in the
+The tools I reach for. Everything here shows up somewhere in the
 projects on this site.
 
 ## Editor and shell
@@ -153,15 +157,15 @@ Python for anything with a model in it, TypeScript for anything with a screen.
 ${bullets("AI", "- PyTorch")}
 
 **PyTorch** for models I train myself: the LSTMs and Transformers in the
-portfolio analyser, the CNN work. **scikit-learn** when the honest answer is that
-the problem does not need a neural network, which is more often than I would
-like. **Weights & Biases** so I can tell which run was which a week later.
+portfolio analyzer, the CNN work. **scikit-learn** when the honest answer is that
+the problem does not need a neural network. **Weights & Biases** so I can tell
+which run was which a week later.
 
 ## Local models
 
-**Ollama**, on almost everything. The chatbot, the garden monitor and StudyBuddy
-all run against a local model, partly on principle and partly because an API
-key is one more thing that can expire in the middle of a demo.
+**Ollama**, on almost everything. The chatbot and the garden monitor run against
+a local model because an API key is one more thing that can expire in the middle
+of a demo. StudyBuddy can use either one.
 
 ## Web and backend
 
@@ -173,9 +177,7 @@ key is one more thing that can expire in the middle of a demo.
 
 ## Solvers
 
-**OR-Tools** and **SimPy**. Scheduling and queueing problems have real answers,
-and it took me embarrassingly long to learn that you can go and compute them
-instead of guessing.
+**OR-Tools** and **SimPy**. Scheduling and queueing problems have real answers.
 
 ## Hardware
 
@@ -183,8 +185,7 @@ instead of guessing.
 - **Arduino**. Sensors, and most of what I teach at the 4-H lab.
 - **Onshape** and a 3D printer.
 - A breadboard, a soldering iron, and a drawer of parts that used to be something
-  else. There is an inventory system on this site specifically because I lost
-  track of that drawer.
+  else.
 
 ## Deploying
 

@@ -78,5 +78,6 @@ export default function FileIcon({ ext, className = "h-4 w-4" }) {
   }
 
   if (ext === "pdf") return <PdfFile className={className} />;
+  if (ext === "gd") return <GenericFile className={className} color="#355570" />;
   return <GenericFile className={className} color="#9D9D9D" />;
 }

@@ -1,9 +1,21 @@
 import { ChevronLeft, ChevronRight, Search, Minus, Square, X, Menu } from "lucide-react";
-import { useWorkspace } from "@/lib/workspace";
+import { useIde } from "@/lib/ide";
 import { WORKSPACE_NAME } from "@/lib/files";
+import { MenuBar } from "./Menu";
 
-const MENUS = ["File", "Edit", "Selection", "View", "Go", "Run", "Terminal", "Help"];
+const MENUS = {
+  File: ["file.open", "file.resume", "-", "file.download", "file.copyLink", "file.github", "-", "file.close", "file.closeOthers", "file.closeAll"],
+  Edit: ["edit.copy", "edit.copyFile", "file.copyLink"],
+  Selection: ["selection.all", "selection.line", "selection.clear"],
+  View: ["palette", "-", "view.explorer", "view.scm", "view.debug", "view.extensions", "view.testing", "view.chat", "-", "view.problems", "view.output", "view.debugConsole", "view.terminal", "view.ports", "-", "view.sidebar", "view.panel", "view.split", "view.minimap", "-", "view.zoomIn", "view.zoomOut", "view.zoomReset", "view.fullscreen", "view.reset"],
+  Go: ["go.back", "go.forward", "-", "file.open", "go.symbol", "go.line", "-", "go.next", "go.previous"],
+  Run: ["run.file", "run.demo", "view.debug", "-", "run.tests"],
+  Terminal: ["term.new", "term.split", "term.clear", "term.kill", "-", "run.file"],
+  Help: ["help.welcome", "help.about", "help.shortcuts", "-", "help.contact", "help.source"],
+};
 
+const BUTTON =
+  "flex h-6 min-w-6 items-center justify-center rounded-[3px] text-vs-descr hover:bg-white/10 hover:text-vs-text disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent";
 
 function VSCodeLogo() {
   return (
@@ -16,86 +28,117 @@ function VSCodeLogo() {
   );
 }
 
-
-function LayoutGlyph({ side }) {
-  const fills = {
-    left: <rect x="1.5" y="2.5" width="4" height="11" fill="currentColor" opacity="0.85" />,
-    panel: <rect x="1.5" y="9.5" width="13" height="4" fill="currentColor" opacity="0.85" />,
-    right: <rect x="10.5" y="2.5" width="4" height="11" fill="currentColor" opacity="0.85" />,
+function LayoutGlyph({ side, on }) {
+  const rects = {
+    left: { x: 1.5, y: 2.5, width: 4, height: 11 },
+    panel: { x: 1.5, y: 9.5, width: 13, height: 4 },
+    right: { x: 10.5, y: 2.5, width: 4, height: 11 },
   };
   return (
     <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden="true">
       <rect x="1.5" y="2.5" width="13" height="11" rx="1" stroke="currentColor" strokeWidth="1" fill="none" />
-      {fills[side]}
+      <rect {...rects[side]} fill="currentColor" opacity={on ? 0.9 : 0.2} />
     </svg>
   );
 }
 
+export default function TitleBar() {
+  const ide = useIde();
+  const { commands, openPalette } = ide;
 
-export default function TitleBar({ onToggleSidebar, sidebarOpen }) {
-  const { setPaletteOpen } = useWorkspace();
+  const menus = Object.entries(MENUS).map(([label, ids]) => ({
+    label,
+    items: ids.map((id) => (id === "-" ? id : commands[id])),
+  }));
+
+  const arrow = (id, Icon) => (
+    <button
+      type="button"
+      onClick={commands[id].run}
+      disabled={commands[id].disabled}
+      aria-label={commands[id].title}
+      title={commands[id].title}
+      className={BUTTON}
+    >
+      <Icon className="h-4 w-4" />
+    </button>
+  );
+
+  const layout = (side, on, id, label) => (
+    <button
+      type="button"
+      onClick={commands[id].run}
+      aria-pressed={on}
+      aria-label={label}
+      title={label}
+      className={BUTTON}
+    >
+      <LayoutGlyph side={side} on={on} />
+    </button>
+  );
+
+  const windowButton = (label, onClick, icon, disabled) => (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      title={label}
+      className={`${BUTTON} w-7 ${label === "Close window" ? "hover:!bg-[#c42b1c] hover:!text-white" : ""}`}
+    >
+      {icon}
+    </button>
+  );
 
   return (
-    <header
-      className="flex h-full select-none items-center gap-2 border-b border-vs-border bg-vs-chrome px-2 text-[13px] text-vs-text"
-      style={{ WebkitAppRegion: "drag" }}
-    >
+    <header className="flex h-full select-none items-center gap-2 border-b border-vs-border bg-vs-chrome px-2 text-[13px] text-vs-text">
       <div className="flex flex-none items-center gap-2 pl-1">
         <VSCodeLogo />
 
         <button
           type="button"
-          onClick={onToggleSidebar}
-          aria-label="Explorer"
-          aria-expanded={sidebarOpen}
-          className="flex h-7 w-7 items-center justify-center rounded-[3px] text-vs-text lg:hidden"
-          style={{ WebkitAppRegion: "no-drag" }}
+          onClick={ide.toggleSidebar}
+          aria-label="Toggle side bar"
+          aria-expanded={ide.drawerOpen}
+          className={`${BUTTON} h-7 w-7 text-vs-text lg:hidden`}
         >
           <Menu className="h-[18px] w-[18px]" strokeWidth={1.6} />
         </button>
 
-        <nav aria-hidden="true" className="hidden items-center lg:flex">
-          {MENUS.map((m) => (
-            <span
-              key={m}
-              className="cursor-default rounded-[3px] px-[7px] py-[3px] text-[13px] text-vs-text/90"
-            >
-              {m}
-            </span>
-          ))}
-        </nav>
+        <MenuBar menus={menus} className="hidden items-center lg:flex" />
       </div>
 
-      <div className="flex flex-1 items-center justify-center gap-2 px-2">
-        <span aria-hidden="true" className="hidden items-center gap-1 text-vs-descr/60 sm:flex">
-          <ChevronLeft className="h-4 w-4" />
-          <ChevronRight className="h-4 w-4" />
+      <div className="flex min-w-0 flex-1 items-center justify-center gap-2 px-2">
+        <span className="hidden items-center sm:flex">
+          {arrow("go.back", ChevronLeft)}
+          {arrow("go.forward", ChevronRight)}
         </span>
 
-        
         <button
           type="button"
-          onClick={() => setPaletteOpen(true)}
+          onClick={() => openPalette("")}
           title="Go to File (Ctrl+P)"
-          className="flex h-[24px] w-full max-w-[560px] items-center justify-center gap-2 rounded-[6px] border border-vs-border bg-vs-editor/70 px-3 text-[12px] text-vs-descr transition-colors hover:bg-vs-editor focus-visible:outline focus-visible:outline-1 focus-visible:outline-vs-accent"
-          style={{ WebkitAppRegion: "no-drag" }}
+          className="flex h-[24px] w-full min-w-0 max-w-[560px] items-center justify-center gap-2 rounded-[6px] border border-vs-border bg-vs-editor/70 px-3 text-[12px] text-vs-descr transition-colors hover:bg-vs-editor"
         >
-          <Search className="h-[13px] w-[13px]" />
+          <Search className="h-[13px] w-[13px] flex-none" />
           <span className="truncate text-vs-text/85">{WORKSPACE_NAME}</span>
         </button>
       </div>
 
-      <div className="flex flex-none items-center gap-1 pr-1 text-vs-descr/70">
-        <span aria-hidden="true" className="hidden items-center gap-2 px-2 lg:flex">
-          <LayoutGlyph side="left" />
-          <LayoutGlyph side="panel" />
-          <LayoutGlyph side="right" />
+      <div className="flex flex-none items-center gap-1">
+        <span className="hidden items-center gap-1 pr-2 lg:flex">
+          {layout("left", ide.sidebarVisible, "view.sidebar", "Toggle primary side bar")}
+          {layout("panel", ide.panelOpen, "view.panel", "Toggle panel")}
+          {layout("right", ide.chatOpen, "view.chat", "Toggle Copilot chat")}
         </span>
-        <span aria-hidden="true" className="flex items-center gap-3 pl-2 pr-1">
-          <Minus className="h-[13px] w-[13px]" />
-          <Square className="h-[11px] w-[11px]" />
-          <X className="h-[15px] w-[15px]" />
-        </span>
+        {windowButton("Minimize window", () => ide.setWindowState("minimized"), <Minus className="h-[13px] w-[13px]" />)}
+        {windowButton(
+          "Toggle full screen",
+          commands["view.fullscreen"].run,
+          <Square className="h-[11px] w-[11px]" />,
+          commands["view.fullscreen"].disabled
+        )}
+        {windowButton("Close window", ide.closeWindow, <X className="h-[15px] w-[15px]" />)}
       </div>
     </header>
   );

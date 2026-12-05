@@ -2,7 +2,7 @@ import { FolderOpen, FileText, Download, Terminal, ArrowRight } from "lucide-rea
 import { useWorkspace } from "@/lib/workspace";
 import { PROFILE_CONTRIBUTIONS, PROJECT_FILES, GITHUB_OWNER, REPO_DATA } from "@/lib/files";
 import { personal, taglineParts } from "@/data/portfolio-data";
-import { relativeTime } from "@/components/repo/RepoParts";
+import { relativeTime } from "@/lib/time";
 import ContributionGraph from "@/components/repo/ContributionGraph";
 import FileIcon from "./FileIcon";
 
@@ -24,7 +24,7 @@ export default function Welcome() {
   }));
 
   return (
-    <div className="mx-auto w-full max-w-[1000px] px-10 py-12">
+    <div className="mx-auto w-full max-w-[1000px] px-5 py-12 sm:px-10">
       <header className="mb-12">
         <h1 className="t-display mb-3">
           {personal.firstName} {personal.lastName}
@@ -32,7 +32,7 @@ export default function Welcome() {
         <p className="t-lead max-w-[60ch]">{tagline}</p>
       </header>
 
-      <div className="mb-14 grid gap-12 md:grid-cols-2">
+      <div className="mb-14 grid grid-cols-[minmax(0,1fr)] gap-12 md:grid-cols-[repeat(2,minmax(0,1fr))]">
         <section aria-labelledby="welcome-start">
           <h2 id="welcome-start" className="t-chrome mb-4 text-vs-descr">
             Start
@@ -97,9 +97,9 @@ export default function Welcome() {
           href={`https://github.com/${GITHUB_OWNER}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 inline-block text-[12.5px] text-vs-accent hover:underline"
+          className="mt-2 inline-flex min-h-[24px] items-center text-[12.5px] text-vs-accent hover:underline"
         >
-          github.com/{GITHUB_OWNER} →
+          github.com/{GITHUB_OWNER}
         </a>
       </section>
     </div>

@@ -22,12 +22,16 @@ export default function ShellView({ source }) {
       </div>
 
       <div className="min-w-0 flex-1 pb-24 pl-2 pr-6 pt-3">
-        <div className="tok-comment min-h-[22px]">{shebang}</div>
-        <div className="min-h-[22px]" />
+        <div data-line="1" className="tok-comment min-h-[22px]">
+          {shebang}
+        </div>
+        <div data-line="2" className="min-h-[22px]" />
 
-        {commands.map((c) => (
+        {commands.map((c, i) => (
           <a
             key={c.label}
+            data-line={i + 3}
+            data-symbol={c.label}
             href={c.href}
             target={c.external ? "_blank" : undefined}
             rel="noopener noreferrer"
