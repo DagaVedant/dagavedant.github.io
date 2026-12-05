@@ -496,7 +496,7 @@ export function IdeProvider({ children }) {
     "go.next": command("Next Editor", () => ws.cycle(1), { keys: "Ctrl+PageDown" }),
     "go.previous": command("Previous Editor", () => ws.cycle(-1), { keys: "Ctrl+PageUp" }),
     "run.file": command("Run Active File", () => runFile(), noFile),
-    "run.demo": command("Open Live Demo", () => openExternal(demo), { disabled: !demo }),
+    "run.demo": command("Open Demo", () => openExternal(demo), { disabled: !demo }),
     "run.tests": command("Run All Tests", () => {
       revealView("testing");
       runTests();

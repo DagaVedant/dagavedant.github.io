@@ -6,7 +6,7 @@ const HELP = [
   ["ls [projects]", "list files"],
   ["cat <file>", "print a file"],
   ["open <file>", "open a file in the editor"],
-  ["run <file>", "run a project's live demo, or open it"],
+  ["run <file>", "run a project's demo, or open it"],
   ["projects", "list projects"],
   ["git log [-n 20]", "recent commits"],
   ["git status", "branch and build date"],
@@ -89,7 +89,7 @@ export function runCommand(input, data) {
             effect: { type: "open", id: file.id },
           });
         }
-        const label = repo.homepage ? "live demo: " : "no live demo, repository: ";
+        const label = repo.homepage ? "demo: " : "no demo, repository: ";
         return ok([out(part(label, "dim"), part(url, "path", url))], {
           effect: { type: "url", href: url },
         });

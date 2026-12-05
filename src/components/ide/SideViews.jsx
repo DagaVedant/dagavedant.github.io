@@ -105,7 +105,7 @@ export function RunAndDebug() {
         </button>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto pb-2">
-        <Section title="Live demos" count={demos.length}>
+        <Section title="Demos" count={demos.length}>
           {demos.length ? (
             <ul>
               {demos.map((r) => (
@@ -130,7 +130,7 @@ export function RunAndDebug() {
               ))}
             </ul>
           ) : (
-            <Empty>No live demos in this build.</Empty>
+            <Empty>No demos in this build.</Empty>
           )}
         </Section>
       </div>

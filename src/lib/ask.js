@@ -76,7 +76,7 @@ export function answer(question, data) {
       repo.commitCount ? `Commits: ${repo.commitCount}` : null,
     ].filter(Boolean);
     const links = [{ label: "Repository", href: repo.htmlUrl }];
-    if (repo.homepage) links.unshift({ label: "Live demo", href: repo.homepage });
+    if (repo.homepage) links.unshift({ label: "Demo", href: repo.homepage });
     return { text: lines.join("\n"), files: [repo.fileId], links };
   }
 
