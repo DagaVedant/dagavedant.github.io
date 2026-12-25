@@ -90,18 +90,20 @@ ${hobbies.map((h) => `## ${h.label}\n\n${h.description}`).join("\n\n")}
 
 export const nowMd = `# Now
 
-What I'm working on, as of October 2026. Sophomore year at
+What I'm working on, as of December 2026. Sophomore year at
 Edison Academy.
 
 ## Building
 
-**Not Going To Be Late To School.** A bedside alarm clock with nine keys that
-doubles as an ambient info display. It wakes you up by telling your phone to play
-Spotify, and it only lets you snooze three times before you have to type a code
-to shut it up.
+**Infralert.** A phone on the dash finds potholes with its camera and motion
+sensors. A spot goes on the town map only when more than one driver's phone
+agrees, and faces and plates in photos are blurred. Built for the Presidential SI
+Challenge.
 
-**Helios.** A dual-axis solar tracker. It measures the sun's intensity and
-adjusts automatically to keep the panel at maximum efficiency. Built for HackPHS.
+**SmartBin.** A lid that sorts what you throw away. A camera and a small neural
+network on an ESP32-S3 decide whether an item is recyclable, and the pan tilts
+it into the right side. This is the cheaper rebuild of my first version, which ran
+on a Pi Zero.
 
 **StudyBuddy.** You upload a worksheet you have already done, mark the questions
 you got wrong, and it gives you back a record of what you know rather
@@ -109,10 +111,9 @@ than what you think you know. A vision model pulls the questions out, you confir
 what it read, and a review queue schedules the ones you missed. After the first
 few worksheets it runs on your own API key or a local Ollama instance.
 
-**PulseFlow-AI.** Hospital operations: patient flow, department capacity and
-staff load, running live over WebSocket with optimization and simulation
-underneath. Built it with a team for HackJPS, where it won Best in AI/ML, and
-I have kept working on it since.
+**Pi Computer Vision and AI.** 64 small projects on a Raspberry Pi 5 and its
+camera, from filters to measuring to a finished photo booth, with a website that
+has one page per theme.
 
 ## Figuring out
 
@@ -132,7 +133,7 @@ phone home for help.
 
 Teaching IoT at the Robbinsville 4-H Innovation Club, and playing JV tennis.
 
-_Updated October 2026._
+_Updated December 2026._
 `;
 
 export const usesMd = `# Uses

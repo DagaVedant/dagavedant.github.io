@@ -135,12 +135,44 @@ export const techCategories = [
 
 export const projects = [
   {
+    title: "Infralert",
+    github: "https://github.com/DagaVedant/Infralert",
+  },
+  {
+    title: "Overflow",
+    github: "https://github.com/DagaVedant/Overflow",
+  },
+  {
+    title: "SmartBin",
+    github: "https://github.com/DagaVedant/Smart-Trash-Can",
+  },
+  {
     title: "PulseFlow-AI",
     github: "https://github.com/DagaVedant/PulseFlow-AI",
   },
   {
     title: "StudyBuddy",
     github: "https://github.com/DagaVedant/StudyBuddy",
+  },
+  {
+    title: "DumpGuard NJ",
+    github: "https://github.com/DumpGuardCAC/DumpGuard_NJ06",
+  },
+  {
+    title: "Signify",
+    github: "https://github.com/Signify5/Sign-app",
+  },
+  {
+    title: "Pi Computer Vision and AI",
+    github: "https://github.com/DagaVedant/Raspberry-Pi-CV-and-AI",
+  },
+  {
+    title: "Python Examples",
+    github: "https://github.com/DagaVedant/Python-Examples",
+  },
+  {
+    title: "Helios",
+    github: "https://github.com/DagaVedant/Helios-HackPHS-2026",
   },
   {
     title: "Voice AI",
@@ -159,24 +191,12 @@ export const projects = [
     github: "https://github.com/DagaVedant/Inventory-Management-System",
   },
   {
-    title: "Helios",
-    github: "https://github.com/DagaVedant/Helios-HackPHS-2026",
-  },
-  {
     title: "Not Going To Be Late To School",
     github: "https://github.com/DagaVedant/NotGoingToBeLateToSchool",
   },
   {
     title: "MiniPad",
     github: "https://github.com/DagaVedant/MiniPad",
-  },
-  {
-    title: "MarioCraft",
-    github: "https://github.com/DagaVedant/MarioCraft",
-  },
-  {
-    title: "SmartBin",
-    github: "https://github.com/DagaVedant/SmartBin",
   },
 ];
 
