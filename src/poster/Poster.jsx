@@ -55,9 +55,9 @@ const awards = rest.filter((a) => !a.tookPart && !a.minor).map((a) => {
 });
 // Awards as posters, in order: a photo of the place or the winning build, and a medal where there was one to win.
 const PRINTS = {
-  "TSA TEAMS Nationals": { src: tsa, medal: medalTsa, side: "left", where: "National Harbor, Maryland" },
-  HackJPS: { src: hack, at: "0 0", medal: medalAi, where: "VeggieBuddy, then PulseFlow AI" },
-  "Edison Academy Tech Expo": { src: expo, medal: medalExpo, side: "left", where: "For GardenBuddy" },
+  "TSA TEAMS Nationals": { src: tsa, medal: medalTsa, where: "National Harbor, Maryland" },
+  HackJPS: { src: hack, medal: medalAi, where: "VeggieBuddy, then PulseFlow AI" },
+  "Edison Academy Tech Expo": { src: expo, medal: medalExpo, where: "For GardenBuddy" },
   MakeNJIT: { src: njit, where: "Newark, New Jersey" },
   "ILMUNC and SOCHUM at PMUNC": { src: mun, where: "Run by students at Penn and Princeton" },
   "VEX IQ World Championship": { src: vex, where: "Dallas, Texas" },
@@ -162,11 +162,13 @@ export default function Poster() {
           <ul className="prints">
             {prints.map((a) => (
               <li key={a.event}>
-                <div className="print"><img src={a.src} alt="" loading="lazy" style={{ objectPosition: a.at }} /></div>
-                {a.medal && <img className={`medal ${a.side ?? ""}`} src={a.medal} alt="" width="400" height="760" loading="lazy" />}
-                <h3>{a.result}</h3>
-                <p>{a.event}, {a.year.replace(", ", " and ")}</p>
-                <small>{a.where}</small>
+                <div className="print"><img src={a.src} alt="" loading="lazy" /></div>
+                <div className={a.medal ? "panel won" : "panel"}>
+                  {a.medal && <img src={a.medal} alt="" width="400" height="760" loading="lazy" />}
+                  <h3>{a.result}</h3>
+                  <p>{a.event}, {a.year.replace(", ", " and ")}</p>
+                  <small>{a.where}</small>
+                </div>
               </li>
             ))}
           </ul>
@@ -273,7 +275,7 @@ export default function Poster() {
           <a href="https://commons.wikimedia.org/wiki/File:New_Jersey_Institute_of_Technology_(NJIT)_(55183932558).jpg">NJIT</a> by Ajay Suresh and{" "}
           <a href="https://commons.wikimedia.org/wiki/File:Xbox_Series_X_mit_Controller_(transparent_background).png">Xbox</a> by Der. Bellemer (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),{" "}
           <a href="https://commons.wikimedia.org/wiki/File:Tennis_racket.jpg">racket</a> by Timothy Takemoto and{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:23551-raspberry-pi-5.jpg">Raspberry Pi</a> by SparkFun (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). <a href="https://commons.wikimedia.org/wiki/File:Capital_Wheel_by_Day_(15003014884).jpg">Capital Wheel</a> by Johnny Silvercloud (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>). <a href="https://commons.wikimedia.org/wiki/File:Alt-Berg_Defenders_8528.jpg">Boots</a> by Ashley Pomeroy, cut-out shared under the same license (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). The rest are public domain or free stock. Logos belong to their organizations.
+          <a href="https://commons.wikimedia.org/wiki/File:23551-raspberry-pi-5.jpg">Raspberry Pi</a> by SparkFun (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). <a href="https://commons.wikimedia.org/wiki/File:Capital_Wheel_at_National_Harbor,_Maryland,_USA.jpg">Capital Wheel</a> by MamaGeek and <a href="https://commons.wikimedia.org/wiki/File:Alt-Berg_Defenders_8528.jpg">boots</a> by Ashley Pomeroy, cut-outs shared under the same license (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). The rest are public domain or free stock. Logos belong to their organizations.
         </p>
       </footer>
     </>

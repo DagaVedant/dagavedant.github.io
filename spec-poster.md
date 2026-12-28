@@ -36,8 +36,9 @@ with niche animation and nothing that looks AI-made. Still scannable.
    a compact list.
 3. **Wave film** - see below.
 4. **Awards** - HydroLeaf first, then six posters (photo of the venue or
-   the winning build in its real colors, with the event's official logo standing in
-   the sky behind it or printed on the desk) with a medal where there was one to win, then a short list.
+   the winning build in its real colors, with the event's official logo huge
+   behind it and the place or build cut out in front). Where there was a medal to win it hangs over the
+   title panel from behind the picture, never over the art; then a short list.
    Real recognitions only, written as result, then event, then year.
    Taking part is not an award (`tookPart` in the data). A 3D gold medal for 1st in the nation.
 5. **Teaching and 4-H** - 600+ volunteer hours, IoT classes. The official 4-H
