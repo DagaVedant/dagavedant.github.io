@@ -1,5 +1,6 @@
 import { projects } from "@/data/portfolio-data";
 import smartbin from "./assets/smartbin.webp";
+import gardenbuddy from "./assets/gardenbuddy.webp";
 import helios from "./assets/helios.webp";
 import pulseflow from "./assets/pulseflow.webp";
 import minipad from "./assets/minipad.webp";
@@ -39,6 +40,14 @@ const FEATURED = [
     meta: "ESP32-C3, my own board and case",
     blurb: "An alarm clock with nine keys. After three snoozes it keeps ringing until you type the right code. The rest of the day it shows the weather, coding hours and world clocks.",
     model: "clock",
+  },
+  {
+    title: "GardenBuddy",
+    meta: "Winner, Edison Academy Tech Expo 2026",
+    blurb: "A Raspberry Pi that reads a garden's soil, light, heat and humidity every ten seconds. A small neural network judges how the plants are doing, and a local language model says what to do next.",
+    image: gardenbuddy,
+    alt: "GardenBuddy wired up: a Raspberry Pi on a breadboard with a soil sensor in a pot",
+    size: [1200, 1125],
   },
   {
     title: "Infralert",

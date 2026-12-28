@@ -17,6 +17,7 @@ h3 { font-size: 24px; font-weight: 600; line-height: 1.2; }
 .meta span { white-space: nowrap; }
 .big { font-size: clamp(48px, 7vw, 112px); font-weight: 800; font-stretch: 75%; line-height: 0.95; text-wrap: balance; }
 .button { background: var(--navy); color: var(--foam); text-decoration: none; font-weight: 700; padding: 0 24px; min-height: 48px; display: inline-flex; align-items: center; border-radius: 4px; }
+button.link { background: none; border: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .link { font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
 p, dd { text-wrap: pretty; }
 @media (hover: hover) {
@@ -38,9 +39,11 @@ p, dd { text-wrap: pretty; }
 h1 { position: absolute; z-index: 1; top: 72px; left: 32px; right: 32px; }
 h1 svg { display: block; width: min(100%, 190cqh); margin: 0 auto; height: auto; overflow: visible; }
 h1 text { font: 800 392px "Bricolage Grotesque", sans-serif; font-stretch: 75%; fill: var(--navy); }
-.sea { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-canvas.sea { opacity: 0; transition: opacity 600ms ease-out; }
-canvas.sea.live { opacity: 1; }
+.sea { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+/* spray hanging low, so the words in the corners stay readable over a dark wave */
+.hero::before { content: ""; position: absolute; z-index: 1; inset: 45% 0 0; background: radial-gradient(60% 100% at 0 100%, rgb(214 236 236 / 0.85) 25%, transparent), radial-gradient(48% 90% at 100% 100%, rgb(214 236 236 / 0.85) 25%, transparent); }
+video.sea { opacity: 0; transition: opacity 600ms ease-out; }
+video.sea.live { opacity: 1; }
 .photo { position: absolute; z-index: 2; pointer-events: none; height: 100cqh; width: auto; max-width: none; aspect-ratio: 1; bottom: 0; left: 50%; transform: translateX(-53.5%); }
 .reveal { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .copy { position: absolute; z-index: 3; left: 32px; bottom: 32px; width: min(24cqw, 400px); }
@@ -70,6 +73,7 @@ canvas.sea.live { opacity: 1; }
   .hero nav div { width: 100%; justify-content: space-between; gap: 8px; }
   h1 { left: 16px; right: 16px; }
   .band { display: block; }
+  .hero::before { display: none; }
   .wins { display: none; }
   .copy { left: 16px; right: 16px; bottom: 16px; width: auto; }
   .headline { margin-bottom: 16px; }
@@ -126,15 +130,29 @@ section, footer { padding: var(--gap) var(--pad); }
 
 .awards { background: var(--sea); }
 @media (min-width: 1000px) {
-  .awards { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 64px; align-items: start; }
-  .awards h2 { grid-column: 1 / -1; }
-  .awards .top { position: sticky; top: 48px; }
+  .awards .top { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr); gap: 0 32px; align-items: center; }
+  .prints { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .prints li { grid-column: span 5; }
+  .prints li:nth-child(4n + 2), .prints li:nth-child(4n + 3) { grid-column: span 7; }
   .teaching .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; align-items: start; }
   .teaching .cols h3.sub { margin-top: 0; }
 }
 .awards .top { margin-bottom: 48px; }
-.awards .exploded { height: clamp(320px, 48svh, 448px); margin-bottom: 16px; }
-.awards .top p:last-child { max-width: 60ch; }
+.awards .exploded { height: clamp(320px, 56svh, 512px); }
+.awards .top > .print { display: block; width: 100%; height: auto; }
+.awards .top div > p:last-child { max-width: 60ch; }
+/* each award as a printed poster: picture, title panel, and the medal hanging over both */
+.prints { display: grid; gap: 24px; margin-bottom: 48px; }
+.prints li { position: relative; display: flex; flex-direction: column; background: var(--navy); color: var(--foam); padding-bottom: 24px; overflow: hidden; }
+.prints .print { position: relative; flex: 1 0 auto; height: clamp(280px, 30vw, 440px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; margin-bottom: 20px; background: #3f8790; }
+.prints .print img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+.prints .print span { display: block; font-size: clamp(144px, 18.5vw, 264px); font-weight: 800; font-stretch: 75%; line-height: 0.8; letter-spacing: -0.02em; color: var(--sea); margin: 0 0 12px 16px; }
+.prints .medal { position: absolute; top: -8px; right: 24px; width: auto; height: clamp(260px, 27vw, 400px); }
+.prints h3 { font-weight: 800; font-size: clamp(36px, 4vw, 64px); font-stretch: 75%; line-height: 0.95; text-transform: uppercase; }
+.prints h3, .prints p, .prints small { margin-inline: 24px; }
+.prints p { font-weight: 600; margin-top: 8px; }
+.prints small { font-size: 16px; }
+
 .results { display: grid; gap: 24px; }
 .results li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 96px; gap: 0 24px; align-items: baseline; }
 .results h3 { font-size: 20px; }
@@ -152,14 +170,19 @@ section, footer { padding: var(--gap) var(--pad); }
 .skills { background: var(--foam); }
 .skills dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px; margin-bottom: 40px; }
 .skills dt { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
-.skills dd { max-width: 40ch; }
+.skills dd { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.skills dd span { display: inline-flex; align-items: center; gap: 8px; }
+.skills svg { width: 24px; height: 24px; fill: currentColor; flex: none; }
+.skills .intro { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 24px; }
+.skills .intro img { width: min(44%, 400px); height: auto; margin-bottom: 16px; }
 
 .hobbies { background: var(--sea); }
 .hobbies { overflow: clip; }
+.hobbies h2 { position: relative; z-index: 1; }
 .hobbies ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(260px, 26%)), 1fr)); gap: 48px 32px; }
-.hobbies img { display: block; width: auto; height: clamp(180px, 20vw, 260px); margin-bottom: 16px; object-fit: contain; rotate: var(--r); }
+.hobbies img { display: block; width: auto; height: clamp(220px, 24vw, 340px); margin-bottom: 16px; object-fit: contain; rotate: var(--r); }
 .hobbies li p { max-width: 40ch; }
-.credit { margin-top: 32px; font-size: 14px; }
+.credit { margin-top: 32px; font-size: 14px; max-width: 90ch; }
 /* cut-outs drift in from the corners as their row arrives; elsewhere they are simply there */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -179,10 +202,9 @@ footer ul { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-bottom: 32px; 
 footer li a { display: inline-flex; align-items: center; gap: 0.3em; font-size: clamp(32px, 4vw, 56px); font-weight: 800; font-stretch: 75%; }
 footer svg { width: 0.75em; height: 0.75em; fill: currentColor; }
 
-/* the wave film: the section is tall, its picture stays put while you scroll through it */
+/* the wave film */
 .wave { padding: 0; background: var(--sea); }
-.wave.plays { height: 350svh; }
-.film { position: sticky; top: 0; height: 100svh; min-height: 320px; overflow: hidden; }
+.film { position: relative; height: 100svh; min-height: 320px; overflow: hidden; }
 .film > img, .film canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .film > img { object-position: 60% 42%; }
 .film canvas { visibility: hidden; }

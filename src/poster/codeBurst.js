@@ -1,6 +1,6 @@
 // Blows a picture apart into flying source code. Every letter is moved by the GPU,
 // so thousands of them stay smooth at any refresh rate.
-import source from "./ripples.js?raw";
+import source from "./assets/smartbin-main.txt?raw";
 
 const CODE = source.replace(/\s+/g, "");
 const PAD = 400;

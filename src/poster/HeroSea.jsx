@@ -1,34 +1,28 @@
 import { useEffect, useRef, useState } from "react";
 import { wantsMotion } from "./codeBurst";
-import sea from "./assets/sea-wide.webp";
+import film from "./assets/sea.mp4";
+import filmTall from "./assets/sea-tall.mp4";
+import still from "./assets/sea.webp";
 
-// A still photo first; the moving water fades in over it once the page has settled.
-export default function HeroSea() {
-  const canvas = useRef(null);
+// Real surf rolling in behind the name. The still shows first, and stays if motion is unwanted or the film cannot play.
+export default function HeroSea({ playing }) {
+  const video = useRef(null);
+  const [src] = useState(() => (wantsMotion() && !navigator.connection?.saveData ? (window.innerWidth / window.innerHeight < 0.8 ? filmTall : film) : null));
   const [live, setLive] = useState(false);
   useEffect(() => {
-    if (!wantsMotion()) return undefined;
-    let water = null;
-    let gone = false;
-    const wake = setTimeout(() => {
-      import("./heroWater")
-        .then(({ createHeroSea }) => {
-          if (gone) return;
-          water = createHeroSea(canvas.current, canvas.current.closest(".hero"));
-          setLive(true);
-        })
-        .catch(() => {}); // no WebGL: the photo stays
-    }, 300);
+    const el = video.current;
+    if (!el || !playing) return undefined;
+    const views = new IntersectionObserver(([entry]) => (entry.isIntersecting ? el.play().catch(() => {}) : el.pause()));
+    views.observe(el);
     return () => {
-      gone = true;
-      clearTimeout(wake);
-      water?.dispose();
+      views.disconnect();
+      el.pause();
     };
-  }, []);
+  }, [playing]);
   return (
     <>
-      <img className="sea" src={sea} alt="" width="2200" height="1254" />
-      <canvas ref={canvas} className={live ? "sea live" : "sea"} aria-hidden="true" />
+      <img className="sea" src={still} alt="" width="1600" height="900" />
+      {src && <video ref={video} className={live ? "sea live" : "sea"} src={src} muted loop playsInline preload="auto" aria-hidden="true" onPlaying={() => setLive(true)} />}
     </>
   );
 }

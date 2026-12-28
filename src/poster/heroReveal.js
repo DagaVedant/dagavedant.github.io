@@ -1,65 +1,12 @@
-// Wipe the hero and water follows your cursor: droplets with weight, momentum and surface tension that run
-// together, slide down and dry up. Through them you see the person as a circuit, traced from SmartBin's real
+// Wipe the hero and water follows your cursor, then beads up, runs down the glass and dries. Through them you see the person as a circuit, traced from SmartBin's real
 // board, with SmartBin's real firmware all around.
 import * as THREE from "three";
-import { FULLSCREEN } from "./ripples";
+import { createDrops, MAX } from "./drops";
+import { FULLSCREEN } from "./fullscreen";
 import code from "./assets/smartbin-main.txt?raw";
 import traces from "./assets/smartbin-traces.svg";
 
 const STREAM = code.replace(/\s+/g, " ");
-
-/* ---------- the water: lengths are in hero heights, y points up ---------- */
-
-const MAX = 200;
-const REACH = 0.1; // how far droplets feel each other
-const REST = 0.052; // how close they like to sit
-const GRAVITY = -1.5;
-const DRAG = 2.6; // clinging to the glass
-
-export function createDrops() {
-  const drops = [];
-  return {
-    drops,
-    add(x, y, vx, vy, size) {
-      if (drops.length >= MAX) drops.shift();
-      const life = 1.1 + Math.random() * 0.9;
-      drops.push({ x, y, vx, vy, size, life, full: life });
-    },
-    step(dt) {
-      for (let i = 0; i < drops.length; i += 1) {
-        const a = drops[i];
-        for (let j = i + 1; j < drops.length; j += 1) {
-          const b = drops[j];
-          const dx = b.x - a.x;
-          const dy = b.y - a.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 > REACH * REACH || d2 < 1e-9) continue;
-          const d = Math.sqrt(d2);
-          // too close pushes apart, a little apart pulls together: that pull is the surface tension
-          const force = d < REST ? -26 * (1 - d / REST) : 5 * (1 - (d - REST) / (REACH - REST));
-          const near = 1 - d / REACH;
-          const fx = (dx / d) * force + (b.vx - a.vx) * near * 5;
-          const fy = (dy / d) * force + (b.vy - a.vy) * near * 5;
-          a.vx += fx * dt * 0.5;
-          a.vy += fy * dt * 0.5;
-          b.vx -= fx * dt * 0.5;
-          b.vy -= fy * dt * 0.5;
-        }
-      }
-      const slow = Math.exp(-DRAG * dt);
-      for (let i = drops.length - 1; i >= 0; i -= 1) {
-        const p = drops[i];
-        p.vy += GRAVITY * dt;
-        p.vx *= slow;
-        p.vy *= slow;
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        p.life -= dt;
-        if (p.life <= 0 || p.y < -0.2) drops.splice(i, 1);
-      }
-    },
-  };
-}
 
 const BLOB_VERTEX = /* glsl */ `
   uniform float uAspect;
@@ -95,9 +42,12 @@ const SHOW = /* glsl */ `
     return smoothstep(0.0, 0.06, length(max(d, 0.0)));
   }
   const float EDGE = 0.34;
+  // glass is never perfectly clean, so no drop is perfectly round
+  vec2 uneven(vec2 p) { return vec2(sin(p.y * 61.0 + sin(p.x * 23.0) * 2.0), sin(p.x * 53.0 + sin(p.y * 31.0) * 2.0)) * 0.0022; }
+  float wet(vec2 p) { return texture2D(uField, p + uneven(p * vec2(uAspect, 1.0))).x; }
   void main() {
-    float field = texture2D(uField, vUv).x;
-    float around = texture2D(uField, vUv + vec2(-0.003, 0.010)).x;
+    float field = wet(vUv);
+    float around = wet(vUv + vec2(-0.003, 0.010));
     if (max(field, around) < EDGE * 0.4) discard;
     float keep = dry(vUv, uKeep[0]) * dry(vUv, uKeep[1]) * dry(vUv, uKeep[2]);
     field *= keep;
@@ -108,12 +58,12 @@ const SHOW = /* glsl */ `
 
     // thickness rises steeply at the edge and levels off, like a drop on glass
     vec2 e = uTexel * 1.5;
-    vec2 g = vec2(texture2D(uField, vUv + vec2(e.x, 0.0)).x - texture2D(uField, vUv - vec2(e.x, 0.0)).x, texture2D(uField, vUv + vec2(0.0, e.y)).x - texture2D(uField, vUv - vec2(0.0, e.y)).x) / (2.0 * e.y);
+    vec2 g = vec2(wet(vUv + vec2(e.x, 0.0)) - wet(vUv - vec2(e.x, 0.0)), wet(vUv + vec2(0.0, e.y)) - wet(vUv - vec2(0.0, e.y))) / (2.0 * e.y);
     vec3 n = normalize(vec3(-g * exp(-max(field - EDGE, 0.0) * 2.4) * 0.085, 1.0));
 
-    vec2 bend = n.xy / vec2(uAspect, 1.0) * -0.034;
+    vec2 bend = n.xy / vec2(uAspect, 1.0) * -0.046;
     vec2 at = vUv + bend;
-    vec3 col = vec3(texture2D(uUnder, vUv + bend * 0.95).r, texture2D(uUnder, at).g, texture2D(uUnder, vUv + bend * 1.05).b);
+    vec3 col = vec3(texture2D(uUnder, vUv + bend * 0.985).r, texture2D(uUnder, at).g, texture2D(uUnder, vUv + bend * 1.015).b);
 
     // current runs outward through the traces
     float far = length((at - uHeart) * vec2(uAspect, 1.0));
@@ -271,7 +221,7 @@ export async function createReveal(canvas, hero) {
   const camera = new THREE.Camera();
 
   const water = createDrops();
-  const spots = new Float32Array((MAX + 1) * 3);
+  const spots = new Float32Array((MAX * 3 + 1) * 3);
   const blobs = new THREE.BufferGeometry();
   blobs.setAttribute("position", new THREE.BufferAttribute(spots, 3).setUsage(THREE.DynamicDrawUsage));
   const aspect = { value: 1 };
@@ -305,7 +255,7 @@ export async function createReveal(canvas, hero) {
     const turn = (painting += 1);
     renderer.setSize(w, h, false);
     aspect.value = w / h;
-    const rows = Math.min(360, Math.round(h * 0.4));
+    const rows = Math.min(480, Math.round(h * 0.5));
     field.setSize(Math.round(rows * aspect.value), rows);
     blobMaterial.uniforms.uPixels.value = rows;
     uniforms.uTexel.value.set(1 / field.width, 1 / rows);
@@ -392,7 +342,17 @@ export async function createReveal(canvas, hero) {
       high = Math.max(high, y + r);
     };
     // drawn a moment ahead, so motion stays even at any refresh rate
-    for (const p of water.drops) put(p.x + p.vx * owed, p.y + p.vy * owed, p.size * Math.min(1, p.life * 1.6, (p.full - p.life) * 14 + 0.35));
+    for (const p of water.drops) {
+      const x = p.x + p.vx * owed;
+      const y = p.y + p.vy * owed;
+      const r = p.size * Math.min(1, p.age * 14 + 0.35);
+      put(x, y, r);
+      // a running drop is heavy at the bottom and drags a thin tail
+      const tail = Math.min(1, -p.vy / 0.5);
+      if (tail < 0.1) continue;
+      put(x - p.vx * 0.04, y + r * 0.5 * tail, r * 0.78);
+      put(x - p.vx * 0.08, y + r * 0.95 * tail, r * 0.54);
+    }
     if (hand.grip > 0.02) put(hand.x, hand.y, 0.2 * reach * hand.grip);
     if (!count && !drawn) return;
     drawn = count > 0;

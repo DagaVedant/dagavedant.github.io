@@ -1,10 +1,9 @@
-// A real wave, moved by scrolling: draws the film's sky, then the award words, then the water in front of them.
+// A real wave, playing at its own speed: draws the film's sky, then the award words, then the water in front of them.
 // The film file holds the picture on top and, below it, a mask (white is water) for the band the skyline moves in.
 import * as THREE from "three";
-import { FULLSCREEN } from "./ripples.js";
+import { FULLSCREEN } from "./fullscreen.js";
 
-const FPS = 25;
-const LIP = [0.51, 0.484, 0.472, 0.476, 0.468, 0.446, 0.362]; // height of the wave's lip in the picture, evenly through the film
+const LIP = [0.493, 0.48, 0.472, 0.475, 0.474, 0.468, 0.46, 0.45, 0.493]; // height of the wave's lip in the picture, evenly through the film
 const FONT = '"Bricolage Grotesque", system-ui, sans-serif';
 
 const clamp = (x) => Math.min(1, Math.max(0, x));
@@ -13,13 +12,11 @@ const ease = (x, from, to) => {
   return t * t * (3 - 2 * t);
 };
 
-// What the scene looks like at p, how far you have scrolled through it (0 to 1).
-// sunk: how far each set of words is down behind the wave.
-export const place = (p) => ({
-  film: clamp(p),
-  sunk: [ease(p, 0.2, 0.48), 1 - ease(p, 0.5, 0.76)],
-  word: p < 0.49 ? 0 : 1,
-});
+// How far each set of words is down behind the wave, at p through the film (0 to 1) on the given lap. They take turns.
+export const place = (p, lap) => {
+  const down = 1 - ease(p, 0.02, 0.15) + ease(p, 0.86, 0.98);
+  return lap % 2 ? [1, down] : [down, 1];
+};
 
 const FRAGMENT = /* glsl */ `
   uniform sampler2D uFilm;
@@ -65,10 +62,10 @@ function drawWords(lines, texture, width, room, scale) {
   return box;
 }
 
-export async function createWaveFilm(canvas, section, src, words, { focus, onWord, onReady }) {
+export async function createWaveFilm(canvas, src, words, { focus, onWord, onReady }) {
   const video = document.createElement("video");
-  Object.assign(video, { muted: true, playsInline: true, preload: "auto" });
-  // held in memory whole, so jumping around in it never waits for the network
+  Object.assign(video, { muted: true, playsInline: true, loop: true, preload: "auto" });
+  // held in memory whole, so the loop never waits for the network
   const [blob] = await Promise.all([
     fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`film: ${r.status}`)))),
     document.fonts.load(`800 condensed 100px ${FONT}`),
@@ -80,8 +77,8 @@ export async function createWaveFilm(canvas, section, src, words, { focus, onWor
     video.src = url;
     video.load();
   });
-  // Safari on phones shows no frames until a video has played once
-  await video.play().then(() => video.pause(), () => {});
+  await video.play(); // refused, on a phone saving power for one: the caller shows the still
+  video.pause();
 
   Object.assign(video, { width: video.videoWidth, height: video.videoHeight }); // three.js sizes the texture by these
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, failIfMajorPerformanceCaveat: true });
@@ -102,14 +99,12 @@ export async function createWaveFilm(canvas, section, src, words, { focus, onWor
   const scene = new THREE.Scene().add(quad);
   const camera = new THREE.Camera();
   const aspect = video.videoWidth / (video.videoHeight * (5 / 7));
-  const frames = Math.round(video.duration * FPS);
   let boxes = [];
-  let at = null; // where the film is now; it eases toward where you have scrolled to
-  let shown = -1;
-  let word = -1;
-  let dirty = true;
+  let lap = 0;
+  let was = 0;
   let frame = 0;
-  let last = 0;
+  let wanted = true;
+  let near = false;
 
   const size = () => {
     const { clientWidth: w, clientHeight: h } = canvas;
@@ -123,69 +118,56 @@ export async function createWaveFilm(canvas, section, src, words, { focus, onWor
     const pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pad"));
     const room = ((Math.min(...LIP) - uniforms.uCrop.value.y) / y) * h - pad;
     boxes = words.map((lines, i) => ({ ...drawWords(lines, lettering[i], w - pad * 2, room, scale), pad }));
-    dirty = true;
+    draw();
   };
-  const fresh = () => {
+  const draw = () => {
+    const p = Math.min(1, video.currentTime / video.duration);
+    if (p < was - 0.5) onWord((lap += 1) % 2);
+    was = p;
     film.needsUpdate = true;
-    dirty = true;
-  };
-  // 'seeked' can come before the new picture does; where the browser can say when it has arrived, listen for that
-  const byFrame = "requestVideoFrameCallback" in video;
-  const onFrame = () => {
-    fresh();
-    video.requestVideoFrameCallback(onFrame);
-  };
-  if (byFrame) video.requestVideoFrameCallback(onFrame);
-  video.addEventListener("seeked", fresh);
-
-  const tick = (now) => {
-    frame = requestAnimationFrame(tick);
-    const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
-    last = now;
-    const box = section.getBoundingClientRect();
-    const h = canvas.clientHeight;
-    // it starts to move when the section is halfway up the window
-    const goal = clamp((h * 0.5 - box.top) / (box.height - h * 0.5));
-    const was = at;
-    at = at === null ? goal : at + (goal - at) * (1 - Math.exp(-dt * 9));
-    if (Math.abs(goal - at) < 0.0004) at = goal;
-    const seen = place(at);
-    const want = Math.min(frames - 1, Math.floor(seen.film * frames));
-    if (want !== shown && !video.seeking) {
-      shown = want;
-      video.currentTime = (want + 0.5) / FPS;
-    }
-    if (at === was && !dirty) return;
-    dirty = false;
     const { y, w: tall } = uniforms.uCrop.value;
-    const step = seen.film * (LIP.length - 1);
+    const { clientWidth: w, clientHeight: h } = canvas;
+    const step = p * (LIP.length - 1);
     const i = Math.min(LIP.length - 2, Math.floor(step));
     const lip = ((LIP[i] + (LIP[i + 1] - LIP[i]) * (step - i) - y) / tall) * h;
-    const w = canvas.clientWidth;
+    const sunk = place(p, lap);
     boxes.forEach((b, k) => {
-      const top = lip - b.h * 0.9 + seen.sunk[k] * b.h * 1.7; // standing, their feet are already in the water
-      uniforms.uAt.value[k].set(seen.sunk[k] === 1 ? 2 : b.pad / w, top / h, b.w / w, b.h / h);
+      const top = lip - b.h * 0.9 + sunk[k] * b.h * 1.7; // standing, their feet are already in the water
+      uniforms.uAt.value[k].set(sunk[k] === 1 ? 2 : b.pad / w, top / h, b.w / w, b.h / h);
     });
-    if (seen.word !== word) onWord((word = seen.word));
     renderer.render(scene, camera);
+  };
+  const tick = () => {
+    frame = requestAnimationFrame(tick);
+    draw();
+  };
+  const go = () => {
+    cancelAnimationFrame(frame);
+    if (!near || !wanted) return video.pause();
+    video.play().catch(() => {});
+    frame = requestAnimationFrame(tick);
+    return undefined;
   };
 
   const sizes = new ResizeObserver(size);
   sizes.observe(canvas);
   size();
   await renderer.compileAsync(scene, camera);
-  renderer.render(scene, camera);
+  draw();
   onReady();
   const views = new IntersectionObserver(
     ([entry]) => {
-      cancelAnimationFrame(frame);
-      last = 0;
-      if (entry.isIntersecting) frame = requestAnimationFrame(tick);
+      near = entry.isIntersecting;
+      go();
     },
-    { rootMargin: "200px" }
+    { threshold: 0.2 }
   );
-  views.observe(section);
+  views.observe(canvas);
   return {
+    play(on) {
+      wanted = on;
+      go();
+    },
     dispose() {
       cancelAnimationFrame(frame);
       sizes.disconnect();

@@ -283,9 +283,9 @@ export const leadership = [
   },
   {
     role: "Hackathon Organizer",
-    org: "",
+    org: "Haven Princeton",
     period: "",
-    details: "Ran a hackathon with over 70 teens.",
+    details: "Ran a hackathon for over 70 teens from across New Jersey.",
     icon: Users,
   },
   {
@@ -376,7 +376,7 @@ export const recognitions = [
     icon: Trophy,
     title: "1st in the Nation: 4-H AI in Agriculture Challenge",
     description:
-      "First place nationally, ages 16 to 18, for HydroLeaf, an AI plant health checker for a hydroponic tower. It spots disease and nutrient deficiency from a photo.",
+      "First place nationally, ages 16 to 18, for HydroLeaf, an AI plant health checker for a hydroponic tower. It spots disease and nutrient deficiency from a photo, with 98% accuracy on test data.",
     year: "2026",
   },
   {

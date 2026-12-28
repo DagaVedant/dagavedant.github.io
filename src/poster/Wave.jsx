@@ -9,17 +9,17 @@ const WINS = [
   { lines: ["Best AI/ML,", "twice"], meta: "PulseFlow AI at HackJPS 2026, VeggieBuddy at HackJPS 2025" },
 ];
 
-// Scrolling plays a film of a wave that rolls over two awards. Without motion or WebGL it is a still with the same words.
-export default function Wave() {
+// A film of a wave that rolls over two awards, one after the other. Without motion or WebGL it is a still with the same words.
+export default function Wave({ playing, children }) {
   const section = useRef(null);
   const canvas = useRef(null);
+  const player = useRef(null);
   const [plays, setPlays] = useState(() => wantsMotion() && !navigator.connection?.saveData);
   const [ready, setReady] = useState(false);
   const [word, setWord] = useState(0);
 
   useEffect(() => {
     if (!plays) return undefined;
-    let made = null;
     let gone = false;
     const near = new IntersectionObserver(
       ([entry]) => {
@@ -28,13 +28,13 @@ export default function Wave() {
         const tall = window.innerWidth / window.innerHeight < 0.8;
         import("./waveFilm.js")
           .then(({ createWaveFilm }) =>
-            createWaveFilm(canvas.current, section.current, tall ? filmTall : film, WINS.map((w) => w.lines.map((l) => l.toUpperCase())), {
+            createWaveFilm(canvas.current, tall ? filmTall : film, WINS.map((w) => w.lines.map((l) => l.toUpperCase())), {
               focus: tall ? 0.8 : 0.5, // keeps the surfer in the picture on narrow screens
               onWord: setWord,
               onReady: () => !gone && setReady(true),
             })
           )
-          .then((m) => (gone ? m.dispose() : (made = m)))
+          .then((m) => (gone ? m.dispose() : (player.current = m)))
           .catch(() => !gone && setPlays(false));
       },
       { rootMargin: "1600px" }
@@ -43,9 +43,11 @@ export default function Wave() {
     return () => {
       gone = true;
       near.disconnect();
-      made?.dispose();
+      player.current?.dispose();
+      player.current = null;
     };
   }, [plays]);
+  useEffect(() => player.current?.play(playing), [playing, ready]);
 
   return (
     <section ref={section} className={["wave", plays && "plays", ready && plays && "ready"].filter(Boolean).join(" ")} aria-label="Two wins">
@@ -62,6 +64,7 @@ export default function Wave() {
             ))}
           </ul>
           <a className="link" href="#awards">See all awards</a>
+          {ready && children}
           <small>Film: Luke Cromwell</small>
         </div>
       </div>

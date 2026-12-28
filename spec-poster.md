@@ -29,31 +29,42 @@ with niche animation and nothing that looks AI-made. Still scannable.
 
 1. **Hero** - giant name, photo, one line, contact links. Line: "Sophomore
    building things that win hackathons."
-2. **Projects** - seven big: SmartBin, Helios, PulseFlow AI, Not Going To Be
-   Late To School, Infralert, MiniPad, DumpGuard NJ. The four with CAD
+2. **Projects** - eight big: SmartBin, Helios, PulseFlow AI, Not Going To Be
+   Late To School, GardenBuddy, Infralert, MiniPad, DumpGuard NJ. The four with CAD
    explode into labeled parts in their own row. SmartBin is the full lid from
    `lid-assembly.step`. The rest in
    a compact list.
 3. **Wave film** - see below.
-4. **Awards** - real recognitions only, written as result, then event, then year.
+4. **Awards** - HydroLeaf first, then six screen-printed posters (venue or winning
+   build, four flat inks) with a medal where there was one to win, then a short list.
+   Real recognitions only, written as result, then event, then year.
    Taking part is not an award (`tookPart` in the data). A 3D gold medal for 1st in the nation.
 5. **Teaching and 4-H** - 600+ volunteer hours, IoT classes. The official 4-H
    emblem (from nc4h.ces.ncsu.edu/4h-brand/downloads), unaltered and at least
    256 px wide so its "18 USC 707" line stays readable.
-6. **Skills and resume** - tech list, resume download.
+6. **Skills and resume** - tech list with brand marks, resume download.
 7. **Hobbies** - cut-outs float in from the corners on scroll.
 8. **Contact** - email, GitHub, Devpost, LinkedIn
    (linkedin.com/in/vedantdaga04). No phone number.
+
+## Hero sea and water
+
+- Real surf (pexels.com/video/1757800, Pexels License), graded to the page's teal, a
+  12 s loop. `sea.mp4` for wide screens, `sea-tall.mp4` for phones, `sea.webp` the still.
+- Water on the glass (`drops.js`): beads cling, heavy drops break loose and run in
+  fits and starts, leaving beads behind.
+- Photo sources and licenses are credited in the footer. The book cover is our own
+  design, because the publisher's art is copyrighted.
 
 ## Wave film (replaced the 3D surf race, 2026-12-28)
 
 - Real footage of a surfer in a barrel, by Luke Cromwell
   (pexels.com/video/30346347, Pexels License: free to use and edit, credit
   optional; we credit it on the page). Graded slightly toward navy and teal.
-- Scrolling plays it, scrolling back rewinds it. The section is 350svh tall with
-  the picture pinned.
+- Plays by itself at its own speed while it is on screen, and loops. "Pause waves"
+  stops it and the hero together.
 - "1st in the nation" stands in the sky behind the lip and sinks behind the wave;
-  "Best AI/ML, twice" rises as the surfer comes out.
+  "Best AI/ML, twice" takes its place on the next lap.
 - Each file holds the picture on top and a mask of the water below it
   (30-70% of the picture's height). `wave.mp4` is for wide screens, `wave-tall.mp4`
   for phones, `wave.webp` is the still.
@@ -65,7 +76,7 @@ with niche animation and nothing that looks AI-made. Still scannable.
 
 | Effect | Where |
 |---|---|
-| Liquid wipe: cursor reveals circuit traces (SmartBin PCB) surrounded by real source code; the sea ripples | Hero photo |
+| Liquid wipe: cursor reveals circuit traces (SmartBin PCB) surrounded by real source code, then runs down the glass | Hero photo |
 | Scroll-driven exploded view | Projects with CAD |
 | Click a project: its picture bursts into source code, then the GitHub repo opens | Projects |
 | Cut-outs drift in from the corners, a short way, with no spin or scaling | Hobbies |
@@ -106,9 +117,11 @@ section) is 48, 64 or 80 px.
   `Blare_Stardance_Hardware/CAD/do_not_print/Full Assembly.step`. The keycap CAD
   has no top face, so one was added; MiniPad borrows those keys. The medal is an
   original model, not the real award.
-- Hobby photo sources, all CC0: rawpixel 5902842 (tennis), 8718406 (controller),
-  6023251 (boots), 6027566 (books); StockSnap EXCBJA3FFQ by Burst (headphones).
-- The hero sea's wave trains are `WAVES` in `heroWater.js`.
+- Hobby photos: boots rawpixel 6023251 (CC0), AirPods by Yovt (CC0), Xbox by
+  Der. Bellemer (CC BY 4.0), racket by Timothy Takemoto (CC BY 2.0), all Wikimedia
+  Commons except the boots. Raspberry Pi 5 by SparkFun (CC BY 2.0).
+- Award posters: NJIT by Ajay Suresh (CC BY 4.0); National Harbor by Crazyblocks,
+  Dallas by Raysonho, Princeton by Daderot (all CC0); the rest are Vedant's own.
 - 3D loads only when its section is near; hero is readable without it.
 
 ## Done when

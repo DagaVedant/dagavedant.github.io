@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   certifications,
   contactLinks,
@@ -10,34 +11,37 @@ import { featured, others } from "./featured";
 import Exploded, { MODELS } from "./Exploded";
 import HeroReveal from "./HeroReveal.jsx";
 import HeroSea from "./HeroSea.jsx";
-import { explodeThenOpen } from "./codeBurst";
+import { explodeThenOpen, wantsMotion } from "./codeBurst";
 import Wave from "./Wave";
+import { LOGOS } from "./logos";
 import emblem from "./assets/4h-emblem.webp";
+import expo from "./assets/awards/expo.webp";
+import medalAi from "./assets/awards/medal-ai.webp";
+import medalExpo from "./assets/awards/medal-expo.webp";
+import medalTsa from "./assets/awards/medal-tsa.webp";
+import mun from "./assets/awards/mun.webp";
+import njit from "./assets/awards/njit.webp";
+import tower from "./assets/awards/tower.webp";
+import tsa from "./assets/awards/tsa.webp";
+import vex from "./assets/awards/vex.webp";
+import airpods from "./assets/hobbies/airpods.webp";
 import board from "./assets/hobbies/board.webp";
-import books from "./assets/hobbies/books.webp";
+import book from "./assets/hobbies/book.webp";
 import boots from "./assets/hobbies/boots.webp";
-import controller from "./assets/hobbies/controller.webp";
-import headphones from "./assets/hobbies/headphones.webp";
-import tennis from "./assets/hobbies/tennis.webp";
+import racket from "./assets/hobbies/racket.webp";
+import xbox from "./assets/hobbies/xbox.webp";
 import medal from "./assets/models/medal.webp";
+import pi from "./assets/pi.webp";
 import cutout from "./assets/vedant-cut.webp";
 
 // Each hobby's cut-out: its size, tilt and the corner it drifts in from.
 const CUTOUTS = {
   Tinkering: { src: board, size: [760, 721], r: -6, from: [-70, -60] },
-  Tennis: { src: tennis, size: [269, 269], r: 8, from: [70, -70] },
-  Gaming: { src: controller, size: [760, 584], r: 5, from: [70, -50] },
-  Reading: { src: books, size: [262, 435], r: 7, from: [-70, 50] },
+  Tennis: { src: racket, size: [369, 900], r: 24, from: [70, -70] },
+  Gaming: { src: xbox, size: [410, 800], r: 4, from: [70, -50] },
+  Reading: { src: book, size: [454, 709], r: -4, from: [-70, 50] },
   Outdoors: { src: boots, size: [616, 554], r: -7, from: [-70, 60] },
-  Music: { src: headphones, size: [395, 373], r: 6, from: [70, 60] },
-};
-
-// Brand marks from Simple Icons (CC0).
-const LOGOS = {
-  Email: "M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z",
-  Devpost: "M6.002 1.61L0 12.004L6.002 22.39h11.996L24 12.004L17.998 1.61zm1.593 4.084h3.947c3.605 0 6.276 1.695 6.276 6.31c0 4.436-3.21 6.302-6.456 6.302H7.595zm2.517 2.449v7.714h1.241c2.646 0 3.862-1.55 3.862-3.861c.009-2.569-1.096-3.853-3.767-3.853z",
-  GitHub: "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
-  LinkedIn: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
+  Music: { src: airpods, size: [699, 655], r: -7, from: [70, 60] },
 };
 
 // The phone number stays off this page.
@@ -48,6 +52,16 @@ const awards = rest.filter((a) => !a.tookPart).map((a) => {
   const [result, event = a.description] = a.title.split(": ");
   return { result, event, year: a.year };
 });
+// Awards printed as posters, in order: the place or the winning build, and a medal where there was one to win.
+const PRINTS = {
+  "TSA TEAMS Nationals": { src: tsa, medal: medalTsa, where: "National Harbor, Maryland" },
+  HackJPS: { years: ["2025", "2026"], medal: medalAi, where: "VeggieBuddy, then PulseFlow AI" },
+  "Edison Academy Tech Expo": { src: expo, medal: medalExpo, where: "For GardenBuddy" },
+  MakeNJIT: { src: njit, where: "Newark, New Jersey" },
+  "ILMUNC and SOCHUM at PMUNC": { src: mun, where: "Philadelphia and Princeton" },
+  "VEX IQ World Championship": { src: vex, where: "Dallas, Texas" },
+};
+const prints = Object.entries(PRINTS).map(([event, print]) => ({ ...awards.find((a) => a.event === event), ...print }));
 const teaching = leadership.filter((l) => l.org.includes("4-H"));
 const teams = leadership.filter((l) => !l.org.includes("4-H"));
 
@@ -57,7 +71,7 @@ function Roles({ items }) {
       {items.map((l) => (
         <li key={l.org + l.role}>
           <h3>{l.role}</h3>
-          {l.org && <p className="meta">{l.org}, <span>{l.period.replace(/^(.+) - Present$/, "since $1")}</span></p>}
+          <p className="meta">{l.org}{l.period && <>, <span>{l.period.replace(/^(.+) - Present$/, "since $1")}</span></>}</p>
           {l.details && <p>{l.details}</p>}
         </li>
       ))}
@@ -66,6 +80,12 @@ function Roles({ items }) {
 }
 
 export default function Poster() {
+  const [playing, setPlaying] = useState(true);
+  const pause = wantsMotion() && (
+    <button className="link" type="button" aria-pressed={!playing} onClick={() => setPlaying(!playing)}>
+      {playing ? "Pause waves" : "Play waves"}
+    </button>
+  );
   return (
     <>
       <header className="hero">
@@ -77,7 +97,7 @@ export default function Poster() {
             ))}
           </div>
         </nav>
-        <HeroSea />
+        <HeroSea playing={playing} />
         <h1 aria-label="Vedant Daga">
           <svg viewBox="0 0 1000 290" aria-hidden="true">
             <text x="0" y="284" textLength="1000" lengthAdjust="spacingAndGlyphs">VEDANT</text>
@@ -91,6 +111,7 @@ export default function Poster() {
           <p className="headline">Sophomore building things that win hackathons.</p>
           <div className="actions">
             <a className="button" href="#work">See the work</a>
+            {pause}
           </div>
         </div>
         <ul className="wins">
@@ -123,18 +144,35 @@ export default function Poster() {
           </ul>
         </section>
 
-        <Wave />
+        <Wave playing={playing}>{pause}</Wave>
 
         <section className="awards" id="awards" aria-labelledby="awards-h">
           <h2 id="awards-h">Awards</h2>
           <div className="top">
+            <img className="print" src={tower} alt="The hydroponic tower HydroLeaf watches over" width="1000" height="1240" loading="lazy" />
             <Exploded model={MODELS.medal} />
-            <p className="big">HydroLeaf</p>
-            <p className="meta">4-H AI in Agriculture Challenge, {topAward.year}</p>
-            <p>{topAward.description}</p>
+            <div>
+              <p className="big">HydroLeaf</p>
+              <p className="meta">4-H AI in Agriculture Challenge, {topAward.year}</p>
+              <p>{topAward.description}</p>
+            </div>
           </div>
+          <ul className="prints">
+            {prints.map((a) => (
+              <li key={a.event}>
+                <div className="print">
+                  {a.src && <img src={a.src} alt="" loading="lazy" />}
+                  {a.years?.map((y) => <span key={y} aria-hidden="true">{y}</span>)}
+                </div>
+                {a.medal && <img className="medal" src={a.medal} alt="" width="400" height="760" loading="lazy" />}
+                <h3>{a.result}</h3>
+                <p>{a.event}, {a.year.replace(", ", " and ")}</p>
+                <small>{a.where}</small>
+              </li>
+            ))}
+          </ul>
           <ul className="results">
-            {awards.map((a) => (
+            {awards.filter((a) => !PRINTS[a.event]).map((a) => (
               <li key={a.result + a.event}>
                 <h3>{a.result}</h3>
                 <p>{a.event}</p>
@@ -165,17 +203,27 @@ export default function Poster() {
         </section>
 
         <section className="skills" id="skills" aria-labelledby="skills-h">
-          <h2 id="skills-h">Skills</h2>
+          <div className="intro">
+            <h2 id="skills-h">Skills</h2>
+            <img src={pi} alt="Raspberry Pi 5" width="760" height="579" loading="lazy" />
+          </div>
           <dl>
             {techCategories.filter((t) => !t.dashed).map((t) => (
               <div key={t.category}>
                 <dt>{t.category}</dt>
-                <dd>{t.items.join(", ")}</dd>
+                <dd>
+                  {t.items.map((name) => (
+                    <span key={name}>
+                      {LOGOS[name] && <svg viewBox="0 0 24 24" aria-hidden="true"><path d={LOGOS[name]} /></svg>}
+                      {name}
+                    </span>
+                  ))}
+                </dd>
               </div>
             ))}
             <div>
               <dt>Certificates</dt>
-              <dd>{certifications.map((c) => c.title).join(", ")}</dd>
+              <dd>{certifications.map((c) => <span key={c.title}>{c.title}</span>)}</dd>
             </div>
           </dl>
           <a className="button" href="/resume.pdf">Download resume</a>
@@ -204,7 +252,7 @@ export default function Poster() {
               );
             })}
           </ul>
-          <p className="credit">The circuit board is my own SmartBin board. Other photos: rawpixel and Burst, public domain (CC0).</p>
+          <p className="credit">The circuit board is from my SmartBin. The book cover is an original design, not the publisher's.</p>
         </section>
       </main>
 
@@ -221,6 +269,13 @@ export default function Poster() {
           ))}
         </ul>
         <a className="link" href="/ide/">Open in editor</a>
+        <p className="credit">
+          Photos, recolored or cut out:{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:New_Jersey_Institute_of_Technology_(NJIT)_(55183932558).jpg">NJIT</a> by Ajay Suresh and{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Xbox_Series_X_mit_Controller_(transparent_background).png">Xbox</a> by Der. Bellemer (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Tennis_racket.jpg">racket</a> by Timothy Takemoto and{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:23551-raspberry-pi-5.jpg">Raspberry Pi</a> by SparkFun (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). The rest are public domain or free stock.
+        </p>
       </footer>
     </>
   );
