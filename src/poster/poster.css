@@ -17,7 +17,6 @@ h3 { font-size: 24px; font-weight: 600; line-height: 1.2; }
 .meta span { white-space: nowrap; }
 .big { font-size: clamp(48px, 7vw, 112px); font-weight: 800; font-stretch: 75%; line-height: 0.95; text-wrap: balance; }
 .button { background: var(--navy); color: var(--foam); text-decoration: none; font-weight: 700; padding: 0 24px; min-height: 48px; display: inline-flex; align-items: center; border-radius: 4px; }
-button.link { background: none; border: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .link { font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
 p, dd { text-wrap: pretty; }
 @media (hover: hover) {
@@ -146,8 +145,8 @@ section, footer { padding: var(--gap) var(--pad); }
 .prints li { position: relative; display: flex; flex-direction: column; background: var(--navy); color: var(--foam); padding-bottom: 24px; overflow: hidden; }
 .prints .print { position: relative; flex: 1 0 auto; height: clamp(280px, 30vw, 440px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; margin-bottom: 20px; background: #3f8790; }
 .prints .print img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
-.prints .print span { display: block; font-size: clamp(144px, 18.5vw, 264px); font-weight: 800; font-stretch: 75%; line-height: 0.8; letter-spacing: -0.02em; color: var(--sea); margin: 0 0 12px 16px; }
 .prints .medal { position: absolute; top: -8px; right: 24px; width: auto; height: clamp(260px, 27vw, 400px); }
+.prints .medal.left { right: auto; left: 24px; }
 .prints h3 { font-weight: 800; font-size: clamp(36px, 4vw, 64px); font-stretch: 75%; line-height: 0.95; text-transform: uppercase; }
 .prints h3, .prints p, .prints small { margin-inline: 24px; }
 .prints p { font-weight: 600; margin-top: 8px; }
@@ -180,7 +179,7 @@ section, footer { padding: var(--gap) var(--pad); }
 .hobbies { overflow: clip; }
 .hobbies h2 { position: relative; z-index: 1; }
 .hobbies ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(260px, 26%)), 1fr)); gap: 48px 32px; }
-.hobbies img { display: block; width: auto; height: clamp(220px, 24vw, 340px); margin-bottom: 16px; object-fit: contain; rotate: var(--r); }
+.hobbies img { display: block; width: auto; max-width: 100%; height: clamp(240px, 24vw, 360px); margin-bottom: 20px; object-fit: contain; object-position: 0 100%; rotate: var(--r); }
 .hobbies li p { max-width: 40ch; }
 .credit { margin-top: 32px; font-size: 14px; max-width: 90ch; }
 /* cut-outs drift in from the corners as their row arrives; elsewhere they are simply there */

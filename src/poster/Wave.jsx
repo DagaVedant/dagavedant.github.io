@@ -10,7 +10,7 @@ const WINS = [
 ];
 
 // A film of a wave that rolls over two awards, one after the other. Without motion or WebGL it is a still with the same words.
-export default function Wave({ playing, children }) {
+export default function Wave() {
   const section = useRef(null);
   const canvas = useRef(null);
   const player = useRef(null);
@@ -47,7 +47,6 @@ export default function Wave({ playing, children }) {
       player.current = null;
     };
   }, [plays]);
-  useEffect(() => player.current?.play(playing), [playing, ready]);
 
   return (
     <section ref={section} className={["wave", plays && "plays", ready && plays && "ready"].filter(Boolean).join(" ")} aria-label="Two wins">
@@ -64,7 +63,6 @@ export default function Wave({ playing, children }) {
             ))}
           </ul>
           <a className="link" href="#awards">See all awards</a>
-          {ready && children}
           <small>Film: Luke Cromwell</small>
         </div>
       </div>

@@ -61,8 +61,8 @@ with niche animation and nothing that looks AI-made. Still scannable.
 - Real footage of a surfer in a barrel, by Luke Cromwell
   (pexels.com/video/30346347, Pexels License: free to use and edit, credit
   optional; we credit it on the page). Graded slightly toward navy and teal.
-- Plays by itself at its own speed while it is on screen, and loops. "Pause waves"
-  stops it and the hero together.
+- Plays by itself at its own speed while it is on screen, and loops. Reduced motion
+  shows the still instead.
 - "1st in the nation" stands in the sky behind the lip and sinks behind the wave;
   "Best AI/ML, twice" takes its place on the next lap.
 - Each file holds the picture on top and a mask of the water below it
@@ -117,9 +117,9 @@ section) is 48, 64 or 80 px.
   `Blare_Stardance_Hardware/CAD/do_not_print/Full Assembly.step`. The keycap CAD
   has no top face, so one was added; MiniPad borrows those keys. The medal is an
   original model, not the real award.
-- Hobby photos: boots rawpixel 6023251 (CC0), AirPods by Yovt (CC0), Xbox by
-  Der. Bellemer (CC BY 4.0), racket by Timothy Takemoto (CC BY 2.0), all Wikimedia
-  Commons except the boots. Raspberry Pi 5 by SparkFun (CC BY 2.0).
+- Hobby photos: boots by Ashley Pomeroy (CC BY-SA 4.0), AirPods 4 by
+  AppleFans 1 (CC0), Xbox by
+  Der. Bellemer (CC BY 4.0), racket by Timothy Takemoto (CC BY 2.0), all Wikimedia Commons. Raspberry Pi 5 by SparkFun (CC BY 2.0).
 - Award posters: NJIT by Ajay Suresh (CC BY 4.0); National Harbor by Crazyblocks,
   Dallas by Raysonho, Princeton by Daderot (all CC0); the rest are Vedant's own.
 - 3D loads only when its section is near; hero is readable without it.

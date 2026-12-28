@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   certifications,
   contactLinks,
@@ -11,11 +10,12 @@ import { featured, others } from "./featured";
 import Exploded, { MODELS } from "./Exploded";
 import HeroReveal from "./HeroReveal.jsx";
 import HeroSea from "./HeroSea.jsx";
-import { explodeThenOpen, wantsMotion } from "./codeBurst";
+import { explodeThenOpen } from "./codeBurst";
 import Wave from "./Wave";
 import { LOGOS } from "./logos";
 import emblem from "./assets/4h-emblem.webp";
 import expo from "./assets/awards/expo.webp";
+import hack from "./assets/awards/hack.webp";
 import medalAi from "./assets/awards/medal-ai.webp";
 import medalExpo from "./assets/awards/medal-expo.webp";
 import medalTsa from "./assets/awards/medal-tsa.webp";
@@ -37,26 +37,26 @@ import cutout from "./assets/vedant-cut.webp";
 // Each hobby's cut-out: its size, tilt and the corner it drifts in from.
 const CUTOUTS = {
   Tinkering: { src: board, size: [760, 721], r: -6, from: [-70, -60] },
-  Tennis: { src: racket, size: [369, 900], r: 24, from: [70, -70] },
-  Gaming: { src: xbox, size: [410, 800], r: 4, from: [70, -50] },
+  Tennis: { src: racket, size: [889, 1000], r: 0, from: [70, -70] },
+  Gaming: { src: xbox, size: [410, 800], r: 3, from: [70, -50] },
   Reading: { src: book, size: [454, 709], r: -4, from: [-70, 50] },
-  Outdoors: { src: boots, size: [616, 554], r: -7, from: [-70, 60] },
-  Music: { src: airpods, size: [699, 655], r: -7, from: [70, 60] },
+  Outdoors: { src: boots, size: [859, 900], r: -3, from: [-70, 60] },
+  Music: { src: airpods, size: [786, 840], r: -5, from: [70, 60] },
 };
 
 // The phone number stays off this page.
 const contacts = contactLinks.filter((c) => !c.href.startsWith("tel:"));
 const [topAward, ...rest] = recognitions;
 // titles read "result: event"
-const awards = rest.filter((a) => !a.tookPart).map((a) => {
+const awards = rest.filter((a) => !a.tookPart && !a.minor).map((a) => {
   const [result, event = a.description] = a.title.split(": ");
   return { result, event, year: a.year };
 });
 // Awards printed as posters, in order: the place or the winning build, and a medal where there was one to win.
 const PRINTS = {
-  "TSA TEAMS Nationals": { src: tsa, medal: medalTsa, where: "National Harbor, Maryland" },
-  HackJPS: { years: ["2025", "2026"], medal: medalAi, where: "VeggieBuddy, then PulseFlow AI" },
-  "Edison Academy Tech Expo": { src: expo, medal: medalExpo, where: "For GardenBuddy" },
+  "TSA TEAMS Nationals": { src: tsa, medal: medalTsa, side: "left", where: "National Harbor, Maryland" },
+  HackJPS: { src: hack, at: "0 0", medal: medalAi, where: "VeggieBuddy, then PulseFlow AI" },
+  "Edison Academy Tech Expo": { src: expo, medal: medalExpo, side: "left", where: "For GardenBuddy" },
   MakeNJIT: { src: njit, where: "Newark, New Jersey" },
   "ILMUNC and SOCHUM at PMUNC": { src: mun, where: "Philadelphia and Princeton" },
   "VEX IQ World Championship": { src: vex, where: "Dallas, Texas" },
@@ -80,12 +80,6 @@ function Roles({ items }) {
 }
 
 export default function Poster() {
-  const [playing, setPlaying] = useState(true);
-  const pause = wantsMotion() && (
-    <button className="link" type="button" aria-pressed={!playing} onClick={() => setPlaying(!playing)}>
-      {playing ? "Pause waves" : "Play waves"}
-    </button>
-  );
   return (
     <>
       <header className="hero">
@@ -97,7 +91,7 @@ export default function Poster() {
             ))}
           </div>
         </nav>
-        <HeroSea playing={playing} />
+        <HeroSea />
         <h1 aria-label="Vedant Daga">
           <svg viewBox="0 0 1000 290" aria-hidden="true">
             <text x="0" y="284" textLength="1000" lengthAdjust="spacingAndGlyphs">VEDANT</text>
@@ -111,7 +105,6 @@ export default function Poster() {
           <p className="headline">Sophomore building things that win hackathons.</p>
           <div className="actions">
             <a className="button" href="#work">See the work</a>
-            {pause}
           </div>
         </div>
         <ul className="wins">
@@ -144,7 +137,7 @@ export default function Poster() {
           </ul>
         </section>
 
-        <Wave playing={playing}>{pause}</Wave>
+        <Wave />
 
         <section className="awards" id="awards" aria-labelledby="awards-h">
           <h2 id="awards-h">Awards</h2>
@@ -160,11 +153,8 @@ export default function Poster() {
           <ul className="prints">
             {prints.map((a) => (
               <li key={a.event}>
-                <div className="print">
-                  {a.src && <img src={a.src} alt="" loading="lazy" />}
-                  {a.years?.map((y) => <span key={y} aria-hidden="true">{y}</span>)}
-                </div>
-                {a.medal && <img className="medal" src={a.medal} alt="" width="400" height="760" loading="lazy" />}
+                <div className="print"><img src={a.src} alt="" loading="lazy" style={{ objectPosition: a.at }} /></div>
+                {a.medal && <img className={`medal ${a.side ?? ""}`} src={a.medal} alt="" width="400" height="760" loading="lazy" />}
                 <h3>{a.result}</h3>
                 <p>{a.event}, {a.year.replace(", ", " and ")}</p>
                 <small>{a.where}</small>
@@ -274,7 +264,7 @@ export default function Poster() {
           <a href="https://commons.wikimedia.org/wiki/File:New_Jersey_Institute_of_Technology_(NJIT)_(55183932558).jpg">NJIT</a> by Ajay Suresh and{" "}
           <a href="https://commons.wikimedia.org/wiki/File:Xbox_Series_X_mit_Controller_(transparent_background).png">Xbox</a> by Der. Bellemer (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),{" "}
           <a href="https://commons.wikimedia.org/wiki/File:Tennis_racket.jpg">racket</a> by Timothy Takemoto and{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:23551-raspberry-pi-5.jpg">Raspberry Pi</a> by SparkFun (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). The rest are public domain or free stock.
+          <a href="https://commons.wikimedia.org/wiki/File:23551-raspberry-pi-5.jpg">Raspberry Pi</a> by SparkFun (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). <a href="https://commons.wikimedia.org/wiki/File:Alt-Berg_Defenders_8528.jpg">Boots</a> by Ashley Pomeroy, cut-out shared under the same license (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). The rest are public domain or free stock.
         </p>
       </footer>
     </>

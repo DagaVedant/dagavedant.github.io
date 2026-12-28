@@ -103,7 +103,6 @@ export async function createWaveFilm(canvas, src, words, { focus, onWord, onRead
   let lap = 0;
   let was = 0;
   let frame = 0;
-  let wanted = true;
   let near = false;
 
   const size = () => {
@@ -143,7 +142,7 @@ export async function createWaveFilm(canvas, src, words, { focus, onWord, onRead
   };
   const go = () => {
     cancelAnimationFrame(frame);
-    if (!near || !wanted) return video.pause();
+    if (!near) return video.pause();
     video.play().catch(() => {});
     frame = requestAnimationFrame(tick);
     return undefined;
@@ -164,10 +163,6 @@ export async function createWaveFilm(canvas, src, words, { focus, onWord, onRead
   );
   views.observe(canvas);
   return {
-    play(on) {
-      wanted = on;
-      go();
-    },
     dispose() {
       cancelAnimationFrame(frame);
       sizes.disconnect();

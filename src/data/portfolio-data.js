@@ -412,12 +412,14 @@ export const recognitions = [
     title: "AP Scholar Award",
     description: "All 5s",
     year: "2026",
+    minor: true, // only on /ide/
   },
   {
     icon: Medal,
     title: "Business Achievement Awards: FBLA",
     description: "Contributor, Leader, and Advocate levels.",
     year: "2026",
+    minor: true,
   },
   {
     icon: Rocket,
@@ -434,6 +436,7 @@ export const recognitions = [
     icon: Award,
     title: "Future AI Leader Award: 4-H",
     year: "2025",
+    minor: true,
   },
   {
     icon: Calculator,
