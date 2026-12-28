@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import {
   certifications,
   contactLinks,
@@ -52,13 +53,13 @@ const awards = rest.filter((a) => !a.tookPart && !a.minor).map((a) => {
   const [result, event = a.description] = a.title.split(": ");
   return { result, event, year: a.year };
 });
-// Awards printed as posters, in order: the place or the winning build, and a medal where there was one to win.
+// Awards as posters, in order: a photo of the place or the winning build, and a medal where there was one to win.
 const PRINTS = {
   "TSA TEAMS Nationals": { src: tsa, medal: medalTsa, side: "left", where: "National Harbor, Maryland" },
   HackJPS: { src: hack, at: "0 0", medal: medalAi, where: "VeggieBuddy, then PulseFlow AI" },
   "Edison Academy Tech Expo": { src: expo, medal: medalExpo, side: "left", where: "For GardenBuddy" },
   MakeNJIT: { src: njit, where: "Newark, New Jersey" },
-  "ILMUNC and SOCHUM at PMUNC": { src: mun, where: "Philadelphia and Princeton" },
+  "ILMUNC and SOCHUM at PMUNC": { src: mun, where: "Run by students at Penn and Princeton" },
   "VEX IQ World Championship": { src: vex, where: "Dallas, Texas" },
 };
 const prints = Object.entries(PRINTS).map(([event, print]) => ({ ...awards.find((a) => a.event === event), ...print }));
@@ -79,7 +80,15 @@ function Roles({ items }) {
   );
 }
 
+// A turned phone needs the other cut of each film; the keys below start them fresh.
+const upright = window.matchMedia("(max-aspect-ratio: 4/5)");
+const onTurn = (tell) => {
+  upright.addEventListener("change", tell);
+  return () => upright.removeEventListener("change", tell);
+};
+
 export default function Poster() {
+  const tall = useSyncExternalStore(onTurn, () => upright.matches);
   return (
     <>
       <header className="hero">
@@ -91,7 +100,7 @@ export default function Poster() {
             ))}
           </div>
         </nav>
-        <HeroSea />
+        <HeroSea key={`sea ${tall}`} tall={tall} />
         <h1 aria-label="Vedant Daga">
           <svg viewBox="0 0 1000 290" aria-hidden="true">
             <text x="0" y="284" textLength="1000" lengthAdjust="spacingAndGlyphs">VEDANT</text>
@@ -137,7 +146,7 @@ export default function Poster() {
           </ul>
         </section>
 
-        <Wave />
+        <Wave key={`wave ${tall}`} tall={tall} />
 
         <section className="awards" id="awards" aria-labelledby="awards-h">
           <h2 id="awards-h">Awards</h2>
@@ -260,11 +269,11 @@ export default function Poster() {
         </ul>
         <a className="link" href="/ide/">Open in editor</a>
         <p className="credit">
-          Photos, recolored or cut out:{" "}
+          Photos, cropped, cut out or combined with event logos:{" "}
           <a href="https://commons.wikimedia.org/wiki/File:New_Jersey_Institute_of_Technology_(NJIT)_(55183932558).jpg">NJIT</a> by Ajay Suresh and{" "}
           <a href="https://commons.wikimedia.org/wiki/File:Xbox_Series_X_mit_Controller_(transparent_background).png">Xbox</a> by Der. Bellemer (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),{" "}
           <a href="https://commons.wikimedia.org/wiki/File:Tennis_racket.jpg">racket</a> by Timothy Takemoto and{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:23551-raspberry-pi-5.jpg">Raspberry Pi</a> by SparkFun (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). <a href="https://commons.wikimedia.org/wiki/File:Alt-Berg_Defenders_8528.jpg">Boots</a> by Ashley Pomeroy, cut-out shared under the same license (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). The rest are public domain or free stock.
+          <a href="https://commons.wikimedia.org/wiki/File:23551-raspberry-pi-5.jpg">Raspberry Pi</a> by SparkFun (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). <a href="https://commons.wikimedia.org/wiki/File:Capital_Wheel_by_Day_(15003014884).jpg">Capital Wheel</a> by Johnny Silvercloud (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>). <a href="https://commons.wikimedia.org/wiki/File:Alt-Berg_Defenders_8528.jpg">Boots</a> by Ashley Pomeroy, cut-out shared under the same license (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). The rest are public domain or free stock. Logos belong to their organizations.
         </p>
       </footer>
     </>

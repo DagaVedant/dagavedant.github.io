@@ -314,7 +314,7 @@ export async function createReveal(canvas, hero) {
       if (touched || t > 1) hint = -1;
       else {
         const ease = t * t * (3 - 2 * t);
-        pour((uniforms.uHeart.value.x + (small ? 0.5 : 0.22) * (ease - 0.5)) * aspect.value, 0.6 + Math.sin(ease * 8.5) * (small ? 0.09 : 0.15), dt);
+        pour((uniforms.uHeart.value.x + (small ? 0.5 : 0.22) * (ease - 0.5)) * aspect.value, (small ? 0.4 : 0.2) + Math.sin(ease * 8.5) * 0.05, dt); // across the shirt, so the face stays clear
       }
     }
     if (pointer) pour(pointer.x * aspect.value, pointer.y, dt);

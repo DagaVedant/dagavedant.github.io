@@ -35,8 +35,9 @@ with niche animation and nothing that looks AI-made. Still scannable.
    `lid-assembly.step`. The rest in
    a compact list.
 3. **Wave film** - see below.
-4. **Awards** - HydroLeaf first, then six screen-printed posters (venue or winning
-   build, four flat inks) with a medal where there was one to win, then a short list.
+4. **Awards** - HydroLeaf first, then six posters (photo of the venue or
+   the winning build in its real colors, with the event's official logo standing in
+   the sky behind it or printed on the desk) with a medal where there was one to win, then a short list.
    Real recognitions only, written as result, then event, then year.
    Taking part is not an award (`tookPart` in the data). A 3D gold medal for 1st in the nation.
 5. **Teaching and 4-H** - 600+ volunteer hours, IoT classes. The official 4-H
@@ -120,8 +121,8 @@ section) is 48, 64 or 80 px.
 - Hobby photos: boots by Ashley Pomeroy (CC BY-SA 4.0), AirPods 4 by
   AppleFans 1 (CC0), Xbox by
   Der. Bellemer (CC BY 4.0), racket by Timothy Takemoto (CC BY 2.0), all Wikimedia Commons. Raspberry Pi 5 by SparkFun (CC BY 2.0).
-- Award posters: NJIT by Ajay Suresh (CC BY 4.0); National Harbor by Crazyblocks,
-  Dallas by Raysonho, Princeton by Daderot (all CC0); the rest are Vedant's own.
+- Award posters: NJIT by Ajay Suresh (CC BY 4.0); Capital Wheel by Johnny
+  Silvercloud (CC BY-SA 2.0); Dallas by Raysonho, Princeton by Daderot (both CC0); the rest are Vedant's own.
 - 3D loads only when its section is near; hero is readable without it.
 
 ## Done when

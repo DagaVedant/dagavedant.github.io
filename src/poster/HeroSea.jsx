@@ -5,9 +5,9 @@ import filmTall from "./assets/sea-tall.mp4";
 import still from "./assets/sea.webp";
 
 // Real surf rolling in behind the name. The still shows first, and stays if motion is unwanted or the film cannot play.
-export default function HeroSea() {
+export default function HeroSea({ tall }) {
   const video = useRef(null);
-  const [src] = useState(() => (wantsMotion() && !navigator.connection?.saveData ? (window.innerWidth / window.innerHeight < 0.8 ? filmTall : film) : null));
+  const [src] = useState(() => (wantsMotion() && !navigator.connection?.saveData ? (tall ? filmTall : film) : null));
   const [live, setLive] = useState(false);
   useEffect(() => {
     const el = video.current;

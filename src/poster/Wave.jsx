@@ -10,7 +10,7 @@ const WINS = [
 ];
 
 // A film of a wave that rolls over two awards, one after the other. Without motion or WebGL it is a still with the same words.
-export default function Wave() {
+export default function Wave({ tall }) {
   const section = useRef(null);
   const canvas = useRef(null);
   const player = useRef(null);
@@ -25,7 +25,6 @@ export default function Wave() {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         near.disconnect();
-        const tall = window.innerWidth / window.innerHeight < 0.8;
         import("./waveFilm.js")
           .then(({ createWaveFilm }) =>
             createWaveFilm(canvas.current, tall ? filmTall : film, WINS.map((w) => w.lines.map((l) => l.toUpperCase())), {
@@ -46,7 +45,7 @@ export default function Wave() {
       player.current?.dispose();
       player.current = null;
     };
-  }, [plays]);
+  }, [plays, tall]);
 
   return (
     <section ref={section} className={["wave", plays && "plays", ready && plays && "ready"].filter(Boolean).join(" ")} aria-label="Two wins">

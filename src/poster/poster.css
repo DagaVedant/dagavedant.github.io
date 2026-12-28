@@ -34,7 +34,7 @@ p, dd { text-wrap: pretty; }
 .hero nav { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; font-size: 16px; font-weight: 600; }
 .hero nav div { display: flex; gap: 24px; }
 .hero nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-.hero nav a:hover { text-decoration: underline; }
+@media (hover: hover) { .hero nav a:hover { text-decoration: underline; } }
 h1 { position: absolute; z-index: 1; top: 72px; left: 32px; right: 32px; }
 h1 svg { display: block; width: min(100%, 190cqh); margin: 0 auto; height: auto; overflow: visible; }
 h1 text { font: 800 392px "Bricolage Grotesque", sans-serif; font-stretch: 75%; fill: var(--navy); }
@@ -66,6 +66,11 @@ video.sea.live { opacity: 1; }
   .copy .button { padding: 0 16px; }
   .actions { gap: 8px 16px; }
 }
+/* a phone on its side */
+@container (min-width: 761px) and (max-height: 480px) {
+  h1 { top: 56px; }
+  h1 svg { width: 125cqh; }
+}
 @container (max-width: 760px) or (max-aspect-ratio: 1) {
   .hero nav { padding: 8px 16px; font-size: 14px; }
   .hero nav .name { display: none; }
@@ -91,6 +96,7 @@ video.sea.live { opacity: 1; }
 }
 /* very tall, narrow windows: stop the person drifting away from the name */
 @media (max-width: 760px) { .hero { max-height: max(560px, 230vw); } }
+@media (min-width: 761px) { .hero { min-height: 340px; } }
 
 /* one entrance on load */
 @media (prefers-reduced-motion: no-preference) {
@@ -123,24 +129,26 @@ section, footer { padding: var(--gap) var(--pad); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .work a:hover > img { transform: scale(1.03); }
 }
-.work a:hover h3 { text-decoration: underline; text-decoration-thickness: 4px; }
+@media (hover: hover) { .work a:hover h3 { text-decoration: underline; text-decoration-thickness: 4px; } }
 .others { display: flex; flex-wrap: wrap; gap: 0 32px; }
 .others a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
 
 .awards { background: var(--sea); }
-@media (min-width: 1000px) {
+@media (min-width: 640px) {
   .awards .top { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr); gap: 0 32px; align-items: center; }
   .prints { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .prints li { grid-column: span 5; }
   .prints li:nth-child(4n + 2), .prints li:nth-child(4n + 3) { grid-column: span 7; }
+}
+@media (min-width: 1000px) {
   .teaching .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; align-items: start; }
   .teaching .cols h3.sub { margin-top: 0; }
 }
 .awards .top { margin-bottom: 48px; }
-.awards .exploded { height: clamp(320px, 56svh, 512px); }
+.awards .exploded { height: clamp(320px, 56svh, 720px); }
 .awards .top > .print { display: block; width: 100%; height: auto; }
 .awards .top div > p:last-child { max-width: 60ch; }
-/* each award as a printed poster: picture, title panel, and the medal hanging over both */
+/* each award as a poster: picture, title panel, and the medal hanging over both */
 .prints { display: grid; gap: 24px; margin-bottom: 48px; }
 .prints li { position: relative; display: flex; flex-direction: column; background: var(--navy); color: var(--foam); padding-bottom: 24px; overflow: hidden; }
 .prints .print { position: relative; flex: 1 0 auto; height: clamp(280px, 30vw, 440px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; margin-bottom: 20px; background: #3f8790; }
@@ -222,6 +230,7 @@ footer svg { width: 0.75em; height: 0.75em; fill: currentColor; }
 .ready .told li.now { opacity: 1; }
 .ready .told h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
+@media (max-height: 480px) { .ready .told { padding-top: 32px; font-size: 15px; } }
 @media (max-width: 760px) {
   .ready .told ul { width: 100%; }
   .work > ul:not(.others) a { grid-template-columns: minmax(0, 1fr); }

@@ -47,7 +47,7 @@ const FEATURED = [
     blurb: "A Raspberry Pi that reads a garden's soil, light, heat and humidity every ten seconds. A small neural network judges how the plants are doing, and a local language model says what to do next.",
     image: gardenbuddy,
     alt: "GardenBuddy wired up: a Raspberry Pi on a breadboard with a soil sensor in a pot",
-    size: [1200, 1125],
+    size: [1200, 1072],
   },
   {
     title: "Infralert",

@@ -69,7 +69,7 @@ export const MODELS = {
       ["Tray", "tray", "right"],
       ["Tilt servo", "servo_tilt", "left"],
       ["Pivot pin", "pin", "right"],
-      ["Turntable", "turntable", "right"],
+      ["Turntable", "turntable", "left"],
       ["Pan servo", "servo_pan", "left"],
       ["Base", "base", "right"],
     ],
@@ -121,7 +121,7 @@ export const MODELS = {
     labels: [
       ["Keycaps", "p_cap", "left"],
       ["Knob", "p_knob", "right"],
-      ["Switch plate", "p_plate", "right"],
+      ["Plate", "p_plate", "right"],
       ["Screen", "p_oled", "left"],
       ["Circuit board", "p_board", "right"],
       ["Tray", "p_bottom", "right"],
