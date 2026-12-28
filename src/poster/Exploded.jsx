@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { burst, wantsMotion } from "./codeBurst";
+import { wantsMotion } from "./codeBurst";
 import clockModel from "./assets/models/clock.glb?url";
 import clockStill from "./assets/models/clock.webp";
 import heliosModel from "./assets/models/helios.glb?url";
@@ -16,26 +16,33 @@ export const MODELS = {
   smartbin: {
     url: smartbinModel,
     still: smartbinStill,
-    alt: "SmartBin's tipping mechanism taken apart: pan, servo, bearing, cradle, load cell and rail",
-    yaw: 0.95,
-    pitch: 0.42,
+    alt: "SmartBin's lid taken apart: camera arm, circuit board, battery, lid, tipping pan, servo, cradle, load cell and rail",
+    yaw: 0.5,
+    pitch: 0.34,
+    zoom: 1.2, // its corners are empty
     parts: {
-      p_pan: { move: [0, 0.1, 0], n: 0 },
-      p_bearing: { move: [0, 0.045, 0.01], n: 1 },
-      p_servo: { move: [0, 0.012, 0.045], n: 1 },
-      p_horn: { move: [0, 0.05, 0.02], n: 1 },
-      "p_Washer_washer-m4": { move: [0, -0.016, 0], n: 2 },
-      p_cell: { move: [0, -0.035, 0], n: 2 },
-      "p_Washer_washer-m5": { move: [0, -0.052, 0], n: 3 },
-      p_rail: { move: [0, -0.075, 0], n: 3 },
+      p_board: { move: [0.075, 0.075, 0], n: 0 },
+      p_battery: { move: [-0.075, 0.075, 0], n: 0 },
+      p_lid: { move: [0, 0.05, 0], n: 1 },
+      p_arm: { move: [0, 0.05, 0], n: 1 },
+      p_servo: { move: [0, -0.03, 0.06], n: 2 },
+      p_horn: { move: [0, -0.03, 0.035], n: 2 },
+      p_bearing: { move: [0, -0.03, -0.03], n: 2 },
+      p_pan: { move: [0, -0.012, 0], n: 3 },
+      p_cradle: { move: [0, -0.045, 0], n: 3 },
+      p_cell: { move: [0, -0.066, 0], n: 3 },
+      p_washer: { move: [0, -0.072, 0], n: 3 },
+      p_rail: { move: [0, -0.084, 0], n: 3 },
     },
     labels: [
-      ["Pan", "p_pan", "right"],
+      ["Circuit board", "p_board", "right"],
+      ["Battery", "p_battery", "left"],
+      ["Camera arm", "p_arm", "right"],
+      ["Lid", "p_lid", "left"],
+      ["Tipping pan", "p_pan", "right"],
       ["Servo", "p_servo", "right"],
-      ["Bearing", "p_bearing", "left"],
-      ["Cradle", "p_cradle", "left"],
-      ["Load cell", "p_cell", "right"],
-      ["2020 rail", "p_rail", "left"],
+      ["Load cell", "p_cell", "left"],
+      ["Rail", "p_rail", "right"],
     ],
   },
   helios: {
@@ -126,7 +133,7 @@ export const MODELS = {
     alt: "Gold medal: 1st, AI in Agriculture, National 4-H 2026",
     yaw: 0,
     pitch: 0.04,
-    follow: 3,
+    follow: 0.9, // never edge-on
     shine: 1.7,
     parts: {},
     labels: [],
@@ -145,8 +152,6 @@ export default function Exploded({ model }) {
     const motion = wantsMotion();
     let view = null;
     let gone = false;
-    let gather = null;
-    if (motion) el.style.opacity = "0";
     const views = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -157,19 +162,7 @@ export default function Exploded({ model }) {
             if (gone) return made?.dispose();
             view = made;
             el.snapshot = made.snapshot;
-            setReady(true);
-            if (!motion) return undefined;
-            // the letters gather into the finished thing, and only then does it come apart
-            view.pause(true);
-            gather = new IntersectionObserver(
-              ([seen]) => {
-                if (!seen.isIntersecting) return;
-                gather.disconnect();
-                burst(el, { out: false, duration: 1300, picture: view.snapshot() }).then(() => view?.pause(false));
-              },
-              { threshold: 0.35 }
-            );
-            return gather.observe(el);
+            return setReady(true);
           })
           .catch(() => setFailed(true)); // no WebGL: a still picture instead
       },
@@ -179,7 +172,6 @@ export default function Exploded({ model }) {
     return () => {
       gone = true;
       views.disconnect();
-      gather?.disconnect();
       view?.dispose();
       view = null;
     };

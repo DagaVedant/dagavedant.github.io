@@ -10,7 +10,7 @@ import { featured, others } from "./featured";
 import Exploded, { MODELS } from "./Exploded";
 import HeroReveal from "./HeroReveal.jsx";
 import HeroSea from "./HeroSea.jsx";
-import ProjectImage, { explodeThenOpen } from "./ProjectImage";
+import { explodeThenOpen } from "./codeBurst";
 import Wave from "./Wave";
 import emblem from "./assets/4h-emblem.webp";
 import board from "./assets/hobbies/board.webp";
@@ -22,13 +22,13 @@ import tennis from "./assets/hobbies/tennis.webp";
 import medal from "./assets/models/medal.webp";
 import cutout from "./assets/vedant-cut.webp";
 
-// Each hobby's cut-out: its size, resting tilt and the corner it sails in from.
+// Each hobby's cut-out: its size, tilt and the corner it drifts in from.
 const CUTOUTS = {
   Tinkering: { src: board, size: [760, 721], r: -6, from: [-70, -60] },
   Tennis: { src: tennis, size: [269, 269], r: 8, from: [70, -70] },
   Gaming: { src: controller, size: [760, 584], r: 5, from: [70, -50] },
   Reading: { src: books, size: [262, 435], r: 7, from: [-70, 50] },
-  Outdoors: { src: boots, size: [618, 570], r: -4, from: [-70, 60] },
+  Outdoors: { src: boots, size: [616, 554], r: -7, from: [-70, 60] },
   Music: { src: headphones, size: [395, 373], r: 6, from: [70, 60] },
 };
 
@@ -42,7 +42,12 @@ const LOGOS = {
 
 // The phone number stays off this page.
 const contacts = contactLinks.filter((c) => !c.href.startsWith("tel:"));
-const [topAward, ...awards] = recognitions;
+const [topAward, ...rest] = recognitions;
+// titles read "result: event"
+const awards = rest.filter((a) => !a.tookPart).map((a) => {
+  const [result, event = a.description] = a.title.split(": ");
+  return { result, event, year: a.year };
+});
 const teaching = leadership.filter((l) => l.org.includes("4-H"));
 const teams = leadership.filter((l) => !l.org.includes("4-H"));
 
@@ -52,7 +57,7 @@ function Roles({ items }) {
       {items.map((l) => (
         <li key={l.org + l.role}>
           <h3>{l.role}</h3>
-          <p className="meta">{[l.org, l.period].filter(Boolean).join(", ")}</p>
+          {l.org && <p className="meta">{l.org}, <span>{l.period.replace(/^(.+) - Present$/, "since $1")}</span></p>}
           {l.details && <p>{l.details}</p>}
         </li>
       ))}
@@ -90,7 +95,6 @@ export default function Poster() {
         </div>
         <ul className="wins">
           <li><img src={medal} alt="" width="225" height="412" /><b>1st in the nation</b>4-H AI in Agriculture Challenge, 2026</li>
-          <li><b>Best AI/ML project</b>HackJPS, 2025 and 2026</li>
         </ul>
       </header>
 
@@ -106,7 +110,7 @@ export default function Poster() {
                     <p className="meta">{f.meta}</p>
                     <p>{f.blurb}</p>
                   </div>
-                  {f.model ? <Exploded model={MODELS[f.model]} /> : <ProjectImage project={f} />}
+                  {f.model ? <Exploded model={MODELS[f.model]} /> : <img src={f.image} alt={f.alt} width={f.size[0]} height={f.size[1]} loading="lazy" draggable="false" />}
                 </a>
               </li>
             ))}
@@ -125,14 +129,15 @@ export default function Poster() {
           <h2 id="awards-h">Awards</h2>
           <div className="top">
             <Exploded model={MODELS.medal} />
-            <p className="big">1st in the nation</p>
+            <p className="big">HydroLeaf</p>
             <p className="meta">4-H AI in Agriculture Challenge, {topAward.year}</p>
             <p>{topAward.description}</p>
           </div>
-          <ul className="rows years">
+          <ul className="results">
             {awards.map((a) => (
-              <li key={a.title + a.year}>
-                <h3>{a.title}</h3>
+              <li key={a.result + a.event}>
+                <h3>{a.result}</h3>
+                <p>{a.event}</p>
                 <span>{a.year}</span>
               </li>
             ))}
@@ -177,7 +182,7 @@ export default function Poster() {
         </section>
 
         <section className="hobbies" id="hobbies" aria-labelledby="hobbies-h">
-          <h2 id="hobbies-h">Off the clock</h2>
+          <h2 id="hobbies-h">Tennis, trails and sci-fi</h2>
           <ul>
             {hobbies.map((h) => {
               const cut = CUTOUTS[h.label];
@@ -190,7 +195,7 @@ export default function Poster() {
                     width={cut.size[0]}
                     height={cut.size[1]}
                     loading="lazy"
-                    style={{ "--r": `${cut.r}deg`, "--spin": `${cut.r * 12}deg`, "--fx": `${cut.from[0]}vw`, "--fy": `${cut.from[1]}vh` }}
+                    style={{ "--r": `${cut.r}deg`, "--fx": `${cut.from[0]}vw`, "--fy": `${cut.from[1]}vh` }}
                   />
                 )}
                 <h3>{h.label}</h3>
@@ -204,7 +209,7 @@ export default function Poster() {
       </main>
 
       <footer id="contact">
-        <h2>Say hi</h2>
+        <h2>Talk hardware with me</h2>
         <ul>
           {contacts.map((c) => (
             <li key={c.label}>

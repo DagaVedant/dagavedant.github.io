@@ -1,5 +1,5 @@
 // A 3D model that turns when you drag it. A CAD assembly also comes apart as you scroll.
-// follow is how far scrolling turns it; shine is how bright its reflections are.
+// follow is how far scrolling turns it; shine is how bright its reflections are; zoom brings it closer than a safe fit.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -28,7 +28,7 @@ function solarCells() {
   return face;
 }
 
-export async function createModelView(canvas, labels, { url, parts, yaw, pitch, follow = 0.7, shine = 0.55 }, still) {
+export async function createModelView(canvas, labels, { url, parts, yaw, pitch, follow = 0.7, shine = 0.55, zoom = 1 }, still) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, failIfMajorPerformanceCaveat: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -103,7 +103,6 @@ export async function createModelView(canvas, labels, { url, parts, yaw, pitch, 
   let frame = 0;
   let last = 0;
   let distance = 1;
-  let paused = false;
   let seen = null; // where on the screen it was, smoothed
   let moved = 0;
 
@@ -125,7 +124,7 @@ export async function createModelView(canvas, labels, { url, parts, yaw, pitch, 
         const near = deep * Math.cos(pitch) + y * Math.sin(pitch);
         distance = Math.max(distance, near + Math.abs(y * Math.cos(pitch) - deep * Math.sin(pitch)) / lens, near + Math.abs(x * Math.cos(a) + z * Math.sin(a)) / across);
       }
-    distance *= 1.02;
+    distance *= 1.02 / zoom;
     camera.updateProjectionMatrix();
     draw(0);
   };
@@ -166,7 +165,6 @@ export async function createModelView(canvas, labels, { url, parts, yaw, pitch, 
   }
 
   function draw(dt) {
-    if (paused) return;
     time += dt;
     const rect = canvas.getBoundingClientRect();
     const middle = (rect.top + rect.height / 2) / window.innerHeight;
@@ -266,7 +264,6 @@ export async function createModelView(canvas, labels, { url, parts, yaw, pitch, 
   };
   return {
     dispose,
-    pause: (on) => (paused = on),
     // what it looks like right now, as a picture
     snapshot() {
       renderer.render(scene, camera);

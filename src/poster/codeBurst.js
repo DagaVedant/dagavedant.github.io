@@ -1,4 +1,4 @@
-// Turns a picture into flying source code, or builds it back up out of code. Every letter is moved by the GPU,
+// Blows a picture apart into flying source code. Every letter is moved by the GPU,
 // so thousands of them stay smooth at any refresh rate.
 import source from "./ripples.js?raw";
 
@@ -10,7 +10,7 @@ export const wantsMotion = () => !window.matchMedia("(prefers-reduced-motion: re
 
 const VERTEX = `
   attribute vec2 aAt;
-  attribute vec4 aFly; // where it flies to or from, how much it grows, its delay
+  attribute vec4 aFly; // where it flies to, how much it grows, its delay
   attribute vec3 aColor;
   attribute float aLetter;
   uniform vec2 uView;
@@ -18,20 +18,19 @@ const VERTEX = `
   uniform float uScale;
   uniform float uCell;
   uniform float uTime;
-  uniform float uOut;
   varying vec3 vColor;
   varying float vLetter;
   varying float vAlpha;
   varying float vSolid;
   void main() {
     float t = clamp((uTime - aFly.w) / ${(0.58).toFixed(2)}, 0.0, 1.0);
-    // out: thrown, then slowed by the air. in: drawn home along a curve, settling without a stop.
-    float spread = uOut > 0.5 ? 1.0 - exp(-3.6 * t) : pow(1.0 - t, 3.2);
-    vec2 side = vec2(-aFly.y, aFly.x) * (uOut > 0.5 ? 0.12 * t : 0.55 * (1.0 - t)) * spread;
-    vec2 p = aAt + aFly.xy * spread + side + vec2(0.0, uOut * 190.0 * t * t);
+    // thrown, then slowed by the air
+    float spread = 1.0 - exp(-3.6 * t);
+    vec2 side = vec2(-aFly.y, aFly.x) * 0.12 * t * spread;
+    vec2 p = aAt + aFly.xy * spread + side + vec2(0.0, 190.0 * t * t);
     float size = uCell * (1.0 + spread * aFly.z);
     vSolid = 1.0 - smoothstep(0.0, 0.05, spread);
-    vAlpha = uOut > 0.5 ? step(0.0, uTime - aFly.w) * (1.0 - smoothstep(0.45, 1.0, t)) : smoothstep(0.0, 0.35, t) * (1.0 - smoothstep(0.0, 0.07, uTime - aFly.w - 0.58));
+    vAlpha = step(0.0, uTime - aFly.w) * (1.0 - smoothstep(0.45, 1.0, t));
     vColor = aColor;
     vLetter = aLetter;
     vec2 at = (p + uOrigin) / uView * 2.0 - 1.0;
@@ -49,7 +48,7 @@ const FRAGMENT = `
   void main() {
     vec2 cell = vec2(mod(vLetter, ${SIDE}.0), floor(vLetter / ${SIDE}.0));
     float ink = texture2D(uSheet, (cell + gl_PointCoord) / ${SIDE}.0).a;
-    float a = mix(ink, 1.0, vSolid) * vAlpha; // letters become whole pixels as they land
+    float a = mix(ink, 1.0, vSolid) * vAlpha; // whole pixels first, letters as they leave
     if (a < 0.01) discard;
     gl_FragColor = vec4(vColor * a, a);
   }
@@ -123,9 +122,8 @@ function sample(picture, columns, rows) {
   return g.getImageData(0, 0, columns, rows).data;
 }
 
-// out: true blows the element's picture apart from (x, y); false gathers it together. The element itself is
-// uncovered or eaten away exactly where the letters land or leave.
-export function burst(el, { out, x, y, duration, picture = el }) {
+// Blows the element's picture apart from (x, y). The element is eaten away exactly where the letters leave.
+function burst(el, { x, y, duration, picture = el }) {
   const box = pictureBox(el);
   const layer = idle.pop() ?? createLayer();
   if (!layer || !box.width || !box.height) {
@@ -153,7 +151,7 @@ export function burst(el, { out, x, y, duration, picture = el }) {
       const gy = (row + 0.5) * cell;
       const away = Math.hypot(gx - from.x, gy - from.y) || 1;
       const force = (0.35 + Math.random()) * (240 + 60000 / (away + 160));
-      const wait = out ? (away / reach) * 0.26 : (gx / box.width) * 0.32;
+      const wait = (away / reach) * 0.26;
       data.push(gx, gy);
       data.push(((gx - from.x) / away) * force + (Math.random() - 0.5) * 110, ((gy - from.y) / away) * force + (Math.random() - 0.5) * 110, 0.4 + Math.random() * 2.4, wait);
       data.push(pixels[i] / 255, pixels[i + 1] / 255, pixels[i + 2] / 255);
@@ -173,16 +171,11 @@ export function burst(el, { out, x, y, duration, picture = el }) {
   uniform("uOrigin", box.x, PAD);
   uniform("uScale", scale);
   uniform("uCell", cell);
-  uniform("uOut", out ? 1 : 0);
 
   const soft = 24;
   const cover = (t) => {
-    if (out) {
-      const r = ((t - 0.0) / 0.26) * reach;
-      return `radial-gradient(circle at ${box.left + from.x}px ${box.top + from.y}px, transparent ${r - soft}px, #000 ${r}px)`;
-    }
-    const front = box.left + ((t - 0.58) / 0.32) * box.width;
-    return `linear-gradient(90deg, #000 ${front - soft}px, transparent ${front}px)`;
+    const r = (t / 0.26) * reach;
+    return `radial-gradient(circle at ${box.left + from.x}px ${box.top + from.y}px, transparent ${r - soft}px, #000 ${r}px)`;
   };
   const mask = (value) => {
     el.style.maskImage = value;
@@ -211,4 +204,18 @@ export function burst(el, { out, x, y, duration, picture = el }) {
     };
     requestAnimationFrame(frame);
   });
+}
+
+// A plain click blows the picture up, then opens the repo. Keyboard and new-tab clicks go straight there.
+export function explodeThenOpen(e) {
+  if (e.detail === 0 || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !wantsMotion()) return;
+  const model = e.currentTarget.querySelector(".exploded.ready canvas");
+  const el = model ?? e.currentTarget.querySelector("img");
+  if (!model && (!el?.complete || !el.naturalWidth)) return;
+  e.preventDefault();
+  const { href } = e.currentTarget;
+  const box = el.getBoundingClientRect();
+  const inside = e.clientX > box.left && e.clientX < box.right && e.clientY > box.top && e.clientY < box.bottom;
+  burst(el, { duration: 1100, x: inside ? e.clientX : undefined, y: inside ? e.clientY : undefined, picture: model?.snapshot() });
+  setTimeout(() => window.location.assign(href), 450);
 }

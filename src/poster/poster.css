@@ -11,9 +11,10 @@ img { max-width: 100%; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
 h2 { font-size: clamp(56px, 9vw, 144px); font-weight: 800; font-stretch: 75%; line-height: 0.9; text-transform: uppercase; text-wrap: balance; margin-bottom: 32px; }
-h3 { font-size: 24px; font-weight: 800; line-height: 1.2; }
+h3 { font-size: 24px; font-weight: 600; line-height: 1.2; }
 .sub { margin: 48px 0 16px; }
-.meta { font-weight: 600; margin: 4px 0 8px; }
+.meta { margin: 4px 0 8px; }
+.meta span { white-space: nowrap; }
 .big { font-size: clamp(48px, 7vw, 112px); font-weight: 800; font-stretch: 75%; line-height: 0.95; text-wrap: balance; }
 .button { background: var(--navy); color: var(--foam); text-decoration: none; font-weight: 700; padding: 0 24px; min-height: 48px; display: inline-flex; align-items: center; border-radius: 4px; }
 .link { font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
@@ -99,7 +100,7 @@ canvas.sea.live { opacity: 1; }
 
 section, footer { padding: var(--gap) var(--pad); }
 
-.exploded { position: relative; height: clamp(384px, 64svh, 560px); }
+.exploded { position: relative; height: clamp(360px, 56svh, 512px); }
 .exploded img, .exploded canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .exploded img { object-fit: contain; }
 .exploded canvas { opacity: 0; cursor: grab; touch-action: pan-y; }
@@ -110,9 +111,10 @@ section, footer { padding: var(--gap) var(--pad); }
 .exploded span { position: absolute; top: 0; left: 0; opacity: 0; font-weight: 700; font-size: clamp(13px, 1.3vw, 18px); line-height: 1; white-space: nowrap; pointer-events: none; }
 
 .work { background: var(--foam); }
-.work > ul:not(.others) li + li > a { border-top: 2px solid var(--navy); }
-.work > ul:not(.others) a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center; padding: 24px 0; text-decoration: none; }
-.work a h3 { font-size: clamp(40px, 5.5vw, 88px); font-stretch: 75%; line-height: 0.95; margin-bottom: 16px; overflow-wrap: anywhere; }
+.work > ul:not(.others) a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center; padding: 32px 0; text-decoration: none; }
+.work > h2 { margin-bottom: 0; }
+.work .meta { font-weight: 600; }
+.work a h3 { font-weight: 800; font-size: clamp(40px, 5.5vw, 88px); font-stretch: 75%; line-height: 0.95; margin-bottom: 16px; overflow-wrap: anywhere; }
 .work a p { max-width: 52ch; }
 .work a > img { width: 100%; height: auto; max-height: 480px; object-fit: contain; transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -133,42 +135,44 @@ section, footer { padding: var(--gap) var(--pad); }
 .awards .top { margin-bottom: 48px; }
 .awards .exploded { height: clamp(320px, 48svh, 448px); margin-bottom: 16px; }
 .awards .top p:last-child { max-width: 60ch; }
-.rows li { border-top: 2px solid; padding: 16px 0 24px; max-width: 960px; }
-.rows li > p:last-child { max-width: 68ch; }
-.years li { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 16px 0; }
-.years span { font-weight: 600; font-variant-numeric: tabular-nums; }
+.results { display: grid; gap: 24px; }
+.results li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 96px; gap: 0 24px; align-items: baseline; }
+.results h3 { font-size: 20px; }
+.results span { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rows { display: grid; gap: 32px; }
+.rows li > p:last-child { max-width: 60ch; }
 
 .teaching { background: var(--navy); color: var(--foam); }
 .teaching .big { color: var(--sea); }
 /* the 4-H emblem is protected: use the official file as it is, upright, nothing over it, its "18 USC 707" readable */
 .teaching .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 64px; margin-bottom: 32px; }
 .teaching .intro img { width: 256px; height: auto; }
-.teaching .cols h3.sub { margin: 32px 0 16px; }
+.teaching .cols h3.sub { margin: 32px 0 24px; font-size: clamp(28px, 3vw, 40px); font-weight: 800; font-stretch: 75%; color: var(--sea); }
 
 .skills { background: var(--foam); }
-.skills dl { margin-bottom: 32px; }
-.skills dl div { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 4px 32px; padding: 16px 0; border-top: 2px solid; }
-.skills dt { font-weight: 800; }
+.skills dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px; margin-bottom: 40px; }
+.skills dt { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.skills dd { max-width: 40ch; }
 
 .hobbies { background: var(--sea); }
 .hobbies { overflow: clip; }
 .hobbies ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(260px, 26%)), 1fr)); gap: 48px 32px; }
-.hobbies img { display: block; width: auto; height: clamp(180px, 20vw, 260px); margin-bottom: 16px; object-fit: contain; rotate: var(--r); filter: drop-shadow(0 10px 14px rgb(10 32 52 / 0.28)); }
+.hobbies img { display: block; width: auto; height: clamp(180px, 20vw, 260px); margin-bottom: 16px; object-fit: contain; rotate: var(--r); }
 .hobbies li p { max-width: 40ch; }
 .credit { margin-top: 32px; font-size: 14px; }
-/* cut-outs sail in from the corners as their row arrives; elsewhere they are simply there */
+/* cut-outs drift in from the corners as their row arrives; elsewhere they are simply there */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .hobbies li { view-timeline: --row block; }
     .hobbies img { animation: sail cubic-bezier(0.2, 0.7, 0.3, 1) both; animation-timeline: --row; animation-range: cover 0% cover 42%; }
-    @keyframes sail { from { transform: translate(var(--fx), var(--fy)) rotate(var(--spin)) scale(1.7); } }
+    @keyframes sail { from { transform: translate(calc(var(--fx) * 0.3), calc(var(--fy) * 0.3)); } }
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hobbies img { transition: rotate 250ms cubic-bezier(0.2, 0.8, 0.2, 1), scale 250ms cubic-bezier(0.2, 0.8, 0.2, 1); }
   .hobbies li:hover img { rotate: 0deg; scale: 1.05; }
 }
-.hobbies h3 { font-size: clamp(40px, 5vw, 72px); font-stretch: 75%; line-height: 1; margin-bottom: 8px; }
+.hobbies h3 { font-weight: 800; font-size: clamp(40px, 5vw, 72px); font-stretch: 75%; line-height: 1; margin-bottom: 8px; }
 
 footer { background: var(--navy); color: var(--foam); }
 footer ul { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-bottom: 32px; }
@@ -200,8 +204,9 @@ footer svg { width: 0.75em; height: 0.75em; fill: currentColor; }
 @media (max-width: 760px) {
   .ready .told ul { width: 100%; }
   .work > ul:not(.others) a { grid-template-columns: minmax(0, 1fr); }
-  .work .exploded { height: 88vw; }
-  .work > ul:not(.others) a { gap: 16px; padding: 32px 0; }
+  .work .exploded { height: 80vw; }
+  .work > ul:not(.others) a { gap: 8px; padding: 24px 0; }
+  .results li { grid-template-columns: minmax(0, 1fr) auto; }
+  .results p { grid-row: 2; grid-column: 1 / -1; }
   .work a > img { max-height: 320px; }
-  .skills dl div { grid-template-columns: minmax(0, 1fr); }
 }

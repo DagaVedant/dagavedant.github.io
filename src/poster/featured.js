@@ -10,8 +10,8 @@ import dumpguard from "./assets/dumpguard.webp";
 const FEATURED = [
   {
     title: "SmartBin",
-    meta: "ESP32-S3, custom board, TinyML",
-    blurb: "A lid that sorts what you throw away. A camera and a small neural network decide whether an item is recyclable, and the pan tilts it into the right side.",
+    meta: "ESP32-S3, my own board and lid",
+    blurb: "A lid that sorts what you throw away. A camera and a small neural network decide whether an item is recyclable, and the pan tips it into the recycling or trash side.",
     model: "smartbin",
     image: smartbin,
     alt: "Render of the SmartBin lid with its camera arm on a bin",
@@ -27,8 +27,8 @@ const FEATURED = [
     size: [1200, 800],
   },
   {
-    title: "PulseFlow-AI",
-    meta: "Best AI/ML project, HackJPS 2026",
+    title: "PulseFlow AI",
+    meta: "Best AI/ML at HackJPS 2026",
     blurb: "A hospital digital twin that simulates patient flow live and predicts where it will jam.",
     image: pulseflow,
     alt: "PulseFlow AI command center screen",

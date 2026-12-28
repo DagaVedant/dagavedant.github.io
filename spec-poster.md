@@ -29,12 +29,14 @@ with niche animation and nothing that looks AI-made. Still scannable.
 
 1. **Hero** - giant name, photo, one line, contact links. Line: "Sophomore
    building things that win hackathons."
-2. **Projects** - seven big: SmartBin, Helios, PulseFlow-AI, Not Going To Be
-   Late To School, Infralert, MiniPad, DumpGuard NJ. The four with CAD gather
-   out of code, then explode into labeled parts in their own row. The rest in
+2. **Projects** - seven big: SmartBin, Helios, PulseFlow AI, Not Going To Be
+   Late To School, Infralert, MiniPad, DumpGuard NJ. The four with CAD
+   explode into labeled parts in their own row. SmartBin is the full lid from
+   `lid-assembly.step`. The rest in
    a compact list.
 3. **Wave film** - see below.
-4. **Awards** - real recognitions only. A 3D gold medal for 1st in the nation.
+4. **Awards** - real recognitions only, written as result, then event, then year.
+   Taking part is not an award (`tookPart` in the data). A 3D gold medal for 1st in the nation.
 5. **Teaching and 4-H** - 600+ volunteer hours, IoT classes. The official 4-H
    emblem (from nc4h.ces.ncsu.edu/4h-brand/downloads), unaltered and at least
    256 px wide so its "18 USC 707" line stays readable.
@@ -65,11 +67,13 @@ with niche animation and nothing that looks AI-made. Still scannable.
 |---|---|
 | Liquid wipe: cursor reveals circuit traces (SmartBin PCB) surrounded by real source code; the sea ripples | Hero photo |
 | Scroll-driven exploded view | Projects with CAD |
-| Project image bursts into characters of its own source, then opens the GitHub repo | Projects |
-| Poster cut-outs fly in from corners | Hobbies |
+| Click a project: its picture bursts into source code, then the GitHub repo opens | Projects |
+| Cut-outs drift in from the corners, a short way, with no spin or scaling | Hobbies |
 
 - Clicking any project goes to its GitHub repo.
-- At most one or two moving things on screen at once.
+- At most one or two moving things on screen at once. Models no longer assemble
+  out of code, and the medal only swings a little so it is never edge-on.
+- Lists have no ruled lines; only titles are extra bold.
 - The burst never delays navigation more than 400 ms; no delay by keyboard
   or for new-tab clicks.
 - `prefers-reduced-motion`: still images, all content visible.

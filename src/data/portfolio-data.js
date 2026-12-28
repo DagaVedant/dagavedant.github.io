@@ -109,7 +109,7 @@ export const techCategories = [
     items: ["Python", "TypeScript", "JavaScript", "HTML/CSS", "C/C++"],
   },
   {
-    category: "AI / ML",
+    category: "AI and ML",
     items: [
       "PyTorch",
       "scikit-learn",
@@ -118,24 +118,25 @@ export const techCategories = [
       "Pandas",
       "WandB",
       "Jupyter",
+      "OpenAI API",
+      "Ollama",
     ],
   },
   {
-    category: "Web & Backend",
+    category: "Web and backend",
     items: ["React", "Node.js", "FastAPI", "Streamlit", "Tailwind CSS"],
   },
   {
-    category: "AI Tools & APIs",
-    items: ["OpenAI API", "Ollama", "OR-Tools", "SimPy"],
+    category: "Simulation and routing",
+    items: ["SimPy", "OR-Tools"],
   },
   {
-    category: "Hardware & IoT",
+    category: "Hardware",
     items: [
       "Arduino",
       "ESP32",
       "Raspberry Pi",
-      "IoT",
-      "Embedded Systems",
+      "PCB Design",
       "CAD",
       "3D Printing",
       "Soldering",
@@ -168,7 +169,7 @@ export const projects = [
     github: "https://github.com/DagaVedant/Smart-Trash-Can",
   },
   {
-    title: "PulseFlow-AI",
+    title: "PulseFlow AI",
     github: "https://github.com/DagaVedant/PulseFlow-AI",
   },
   {
@@ -281,8 +282,8 @@ export const leadership = [
     icon: Wrench,
   },
   {
-    role: "Organizer",
-    org: "Hackathon",
+    role: "Hackathon Organizer",
+    org: "",
     period: "",
     details: "Ran a hackathon with over 70 teens.",
     icon: Users,
@@ -296,11 +297,11 @@ export const leadership = [
     icon: Users,
   },
   {
-    role: "Co-founder & Teacher",
+    role: "Co-founder and Teacher",
     org: "4-H Summer Learning Program",
     period: "2026 - Present",
     details:
-      "Co-founding a community STEM summer program, building out the curriculum and structure.",
+      "A community STEM summer program for kids. I am planning its lessons and structure.",
     icon: Lightbulb,
   },
 ];
@@ -375,27 +376,25 @@ export const recognitions = [
     icon: Trophy,
     title: "1st in the Nation: 4-H AI in Agriculture Challenge",
     description:
-      "First place nationally, ages 16 to 18, for HydroLeaf, an AI plant health checker for a hydroponic tower. It detects disease and nutrient deficiency from a photo with 98% accuracy.",
+      "First place nationally, ages 16 to 18, for HydroLeaf, an AI plant health checker for a hydroponic tower. It spots disease and nutrient deficiency from a photo.",
     year: "2026",
   },
   {
     icon: Medal,
-    title: "3rd Place: TSA TEAMS Nationals",
-    description:
-      "Placed 3rd in the Multiple Choice round at TSA TEAMS Nationals.",
+    title: "3rd Place, Multiple Choice: TSA TEAMS Nationals",
     year: "2026",
   },
   {
     icon: Star,
-    title: "Edison Academy Tech Expo Winner",
+    title: "Winner: Edison Academy Tech Expo",
     year: "2026",
   },
   {
     icon: Activity,
-    title: "Best in AI/ML: HackJPS 2026",
+    title: "Best AI/ML Project: HackJPS",
     description:
-      "Won Best AI/ML Project for PulseFlow-AI, a hospital digital-twin platform that simulates patient flow and predicts bottlenecks.",
-    year: "2026",
+      "In 2026 for PulseFlow AI, a hospital digital twin that simulates patient flow and predicts bottlenecks. In 2025 for VeggieBuddy, an AI diet-recommendation app I built with React, Flask, and the Google Maps Places API.",
+    year: "2025, 2026",
   },
   {
     icon: Zap,
@@ -411,25 +410,24 @@ export const recognitions = [
   {
     icon: Star,
     title: "AP Scholar Award",
-    description: "All 5s.",
+    description: "All 5s",
     year: "2026",
   },
   {
     icon: Medal,
-    title: "FBLA Business Achievement Awards",
+    title: "Business Achievement Awards: FBLA",
     description: "Contributor, Leader, and Advocate levels.",
     year: "2026",
   },
   {
     icon: Rocket,
-    title: "NASA TechRise",
-    description: "Participated in the NASA TechRise Student Challenge.",
+    title: "Participant: NASA TechRise Student Challenge",
     year: "2025",
+    tookPart: true, // not an award
   },
   {
     icon: Bot,
-    title: "VEX IQ World Championship",
-    description: "Qualified for and competed at the VEX IQ World Championship.",
+    title: "Qualified and Competed: VEX IQ World Championship",
     year: "2025",
   },
   {
@@ -439,15 +437,7 @@ export const recognitions = [
   },
   {
     icon: Calculator,
-    title: "MCAMC Math Competition",
-    description: "4th place individual and 3rd place team at MCAMC.",
-    year: "2025",
-  },
-  {
-    icon: Award,
-    title: "Best AI/ML Project: HackJPS",
-    description:
-      "Won Best AI/ML Project for VeggieBuddy, an AI diet-recommendation app I built with React, Flask, and the Google Maps Places API.",
+    title: "4th Place, 3rd as a Team: MCAMC Math Competition",
     year: "2025",
   },
 ];
