@@ -56,8 +56,8 @@ const awards = rest.filter((a) => !a.tookPart && !a.minor).map((a) => {
 // Awards as posters, in order: a photo of the place or the winning build, and a medal where there was one to win.
 const PRINTS = {
   "TSA TEAMS Nationals": { src: tsa, medal: medalTsa, where: "National Harbor, Maryland" },
-  HackJPS: { src: hack, medal: medalAi, where: "VeggieBuddy, then PulseFlow AI" },
-  "Edison Academy Tech Expo": { src: expo, medal: medalExpo, where: "For GardenBuddy" },
+  HackJPS: { src: hack, medal: medalAi, project: "PulseFlow AI", where: "And in 2025 for VeggieBuddy" },
+  "Edison Academy Tech Expo": { src: expo, medal: medalExpo, project: <>Garden<wbr />Buddy</>, where: "Edison, New Jersey" },
   MakeNJIT: { src: njit, where: "Newark, New Jersey" },
   "ILMUNC and SOCHUM at PMUNC": { src: mun, where: "Run by students at Penn and Princeton" },
   "VEX IQ World Championship": { src: vex, where: "Dallas, Texas" },
@@ -165,8 +165,8 @@ export default function Poster() {
                 <div className="print"><img src={a.src} alt="" loading="lazy" /></div>
                 <div className={a.medal ? "panel won" : "panel"}>
                   {a.medal && <img src={a.medal} alt="" width="400" height="760" loading="lazy" />}
-                  <h3>{a.result}</h3>
-                  <p>{a.event}, {a.year.replace(", ", " and ")}</p>
+                  <h3>{a.project ?? a.result}</h3>
+                  <p>{a.project && <>{a.result}, </>}{a.event}, {a.year.split(", ").at(-1)}</p>
                   <small>{a.where}</small>
                 </div>
               </li>

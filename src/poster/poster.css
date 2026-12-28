@@ -140,6 +140,8 @@ section, footer { padding: var(--gap) var(--pad); }
   .prints li { grid-column: span 5; }
   .prints li:nth-child(4n + 2), .prints li:nth-child(4n + 3) { grid-column: span 7; }
   .prints li > .print { aspect-ratio: auto; height: 30vw; }
+  .prints li > .panel { --medal: clamp(80px, 11vw, 176px); }
+  .prints .panel h3 { font-size: clamp(32px, 5vw, 88px); }
 }
 @media (min-width: 1000px) {
   .teaching .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; align-items: start; }
@@ -149,15 +151,15 @@ section, footer { padding: var(--gap) var(--pad); }
 .awards .exploded { height: clamp(320px, 56svh, 720px); }
 .awards .top > .print { display: block; width: 100%; height: auto; }
 .awards .top div > p:last-child { max-width: 60ch; }
-/* each award as a poster: the event's logo with the place in front, and the medal hanging over the title panel from behind the picture */
+/* each award as a poster: the event's whole logo see-through, the solid place or build in front, and the medal hanging over the title panel from behind the picture */
 .prints { display: grid; gap: 24px; margin-bottom: 48px; }
 .prints li { position: relative; display: flex; flex-direction: column; background: var(--navy); color: var(--foam); }
 .prints .print { position: relative; aspect-ratio: 5 / 4; max-height: 540px; overflow: hidden; background: #3f8790; }
 .prints .print img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
-.prints .panel { --medal: clamp(96px, 11vw, 176px); flex: 1; position: relative; overflow: hidden; padding: 20px 24px 24px; }
+.prints .panel { --medal: clamp(72px, 24vw, 112px); flex: 1; position: relative; overflow: hidden; padding: 20px 24px 24px; }
 .prints .won { padding-right: calc(var(--medal) + 32px); min-height: calc(var(--medal) * 1.45); }
 .prints .won img { position: absolute; right: 20px; top: min(0px, 100% - 16px - var(--medal) * 1.9); width: var(--medal); height: auto; }
-.prints h3 { font-weight: 800; font-size: clamp(36px, 4vw, 64px); font-stretch: 75%; line-height: 0.95; text-transform: uppercase; }
+.prints h3 { font-weight: 800; font-size: clamp(32px, 10.8vw, 48px); font-stretch: 75%; line-height: 0.92; text-transform: uppercase; }
 .prints p { font-weight: 600; margin-top: 8px; }
 .prints small { font-size: 16px; }
 
