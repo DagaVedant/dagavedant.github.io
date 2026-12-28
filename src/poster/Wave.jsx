@@ -9,7 +9,7 @@ const WINS = [
   { lines: ["Best AI/ML,", "twice"], meta: "PulseFlow AI at HackJPS 2026, VeggieBuddy at HackJPS 2025" },
 ];
 
-// A film of a wave that rolls over two awards, one after the other. Without motion or WebGL it is a still with the same words.
+// Scrolling plays a film of a wave that rolls over two awards: the faster you scroll, the faster it plays. Without motion or WebGL it is a still with the same words.
 export default function Wave({ tall }) {
   const section = useRef(null);
   const canvas = useRef(null);
@@ -27,7 +27,7 @@ export default function Wave({ tall }) {
         near.disconnect();
         import("./waveFilm.js")
           .then(({ createWaveFilm }) =>
-            createWaveFilm(canvas.current, tall ? filmTall : film, WINS.map((w) => w.lines.map((l) => l.toUpperCase())), {
+            createWaveFilm(canvas.current, section.current, tall ? filmTall : film, WINS.map((w) => w.lines.map((l) => l.toUpperCase())), {
               focus: tall ? 0.8 : 0.5, // keeps the surfer in the picture on narrow screens
               onWord: setWord,
               onReady: () => !gone && setReady(true),

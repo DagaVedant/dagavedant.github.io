@@ -46,7 +46,8 @@ with niche animation and nothing that looks AI-made. Still scannable.
    emblem (from nc4h.ces.ncsu.edu/4h-brand/downloads), unaltered and at least
    256 px wide so its "18 USC 707" line stays readable.
 6. **Skills and resume** - tech list with brand marks, resume download.
-7. **Hobbies** - cut-outs float in from the corners on scroll.
+7. **Hobbies** - cut-outs with a white paper border, like stickers on a poster, float in from
+   the corners on scroll. Every line says what I like or love.
 8. **Contact** - email, GitHub, Devpost, LinkedIn
    (linkedin.com/in/vedantdaga04). No phone number.
 
@@ -64,10 +65,10 @@ with niche animation and nothing that looks AI-made. Still scannable.
 - Real footage of a surfer in a barrel, by Luke Cromwell
   (pexels.com/video/30346347, Pexels License: free to use and edit, credit
   optional; we credit it on the page). Graded slightly toward navy and teal.
-- Plays by itself at its own speed while it is on screen, and loops. Reduced motion
-  shows the still instead.
+- Scrolling plays it: the picture stays put for 2.5 screens, faster scrolling plays it
+  faster, stopping stops it and scrolling back rewinds it. Reduced motion shows the still.
 - "1st in the nation" stands in the sky behind the lip and sinks behind the wave;
-  "Best AI/ML, twice" takes its place on the next lap.
+  "Best AI/ML, twice" takes its place in the second half.
 - Each file holds the picture on top and a mask of the water below it
   (30-70% of the picture's height). `wave.mp4` is for wide screens, `wave-tall.mp4`
   for phones, `wave.webp` is the still.
@@ -120,9 +121,8 @@ section) is 48, 64 or 80 px.
   `Blare_Stardance_Hardware/CAD/do_not_print/Full Assembly.step`. The keycap CAD
   has no top face, so one was added; MiniPad borrows those keys. The medal is an
   original model, not the real award.
-- Hobby photos: boots by Ashley Pomeroy (CC BY-SA 4.0), AirPods 4 by
-  AppleFans 1 (CC0), Xbox by
-  Der. Bellemer (CC BY 4.0), racket by Timothy Takemoto (CC BY 2.0), all Wikimedia Commons. Raspberry Pi 5 by SparkFun (CC BY 2.0).
+- Hobby photos, all Unsplash License (free, no credit needed): Xbox DPOdCl4bGJU, racket
+  8E1Yplw6Hho, AirPods Pro fGCcqDGGI-8, Grand Prismatic Spring _3MkVwpRXcI. Raspberry Pi 5 by SparkFun (CC BY 2.0).
 - Award posters: NJIT by Ajay Suresh (CC BY 4.0); Capital Wheel by Johnny
   Silvercloud (CC BY-SA 2.0); Dallas by Raysonho, Princeton by Daderot (both CC0); the rest are Vedant's own.
 - 3D loads only when its section is near; hero is readable without it.

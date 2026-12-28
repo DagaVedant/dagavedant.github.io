@@ -337,25 +337,25 @@ export const hobbies = [
     icon: Microscope,
     label: "Tinkering",
     description:
-      "Taking things apart, building circuits, messing with hardware.",
+      "I love taking things apart, building circuits and messing with hardware.",
   },
   {
     icon: TennisBallIcon,
     label: "Tennis",
     description:
-      "I play tennis with friends and for school. Made JV in my freshman season.",
+      "I love playing tennis with friends and for school. I made JV in my freshman season.",
   },
   {
     icon: Gamepad2,
     label: "Gaming",
     description:
-      "Strategy games mostly, really anything that makes me think or do math.",
+      "I like strategy games mostly, really anything that makes me think or do math.",
   },
   {
     icon: BookMarked,
     label: "Reading",
     description:
-      "I love sci-fi, mystery, or fantasy. Favorite series: Inheritance Games by Jennifer Lynn Barnes.",
+      "I love sci-fi, mystery and fantasy. Favorite series: Inheritance Games by Jennifer Lynn Barnes.",
   },
   {
     icon: Mountain,
@@ -367,7 +367,7 @@ export const hobbies = [
     icon: Headphones,
     label: "Music",
     description:
-      "Music's always on, bus rides, my room, while I'm coding, doesn't matter.",
+      "I love having music on: bus rides, my room, while I'm coding, doesn't matter.",
   },
 ];
 

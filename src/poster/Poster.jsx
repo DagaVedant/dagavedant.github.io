@@ -28,21 +28,21 @@ import vex from "./assets/awards/vex.webp";
 import airpods from "./assets/hobbies/airpods.webp";
 import board from "./assets/hobbies/board.webp";
 import book from "./assets/hobbies/book.webp";
-import boots from "./assets/hobbies/boots.webp";
 import racket from "./assets/hobbies/racket.webp";
 import xbox from "./assets/hobbies/xbox.webp";
+import yellowstone from "./assets/hobbies/yellowstone.webp";
 import medal from "./assets/models/medal.webp";
 import pi from "./assets/pi.webp";
 import cutout from "./assets/vedant-cut.webp";
 
-// Each hobby's cut-out: its size, tilt and the corner it drifts in from.
+// Each hobby's cut-out with a white paper border: its size, tilt and the corner it drifts in from.
 const CUTOUTS = {
-  Tinkering: { src: board, size: [760, 721], r: -6, from: [-70, -60] },
-  Tennis: { src: racket, size: [889, 1000], r: 0, from: [70, -70] },
-  Gaming: { src: xbox, size: [410, 800], r: 3, from: [70, -50] },
-  Reading: { src: book, size: [454, 709], r: -4, from: [-70, 50] },
-  Outdoors: { src: boots, size: [859, 900], r: -3, from: [-70, 60] },
-  Music: { src: airpods, size: [786, 840], r: -5, from: [70, 60] },
+  Tinkering: { src: board, size: [922, 877], r: -5, from: [-70, -60] },
+  Tennis: { src: racket, size: [1000, 1153], r: 0, from: [70, -70] },
+  Gaming: { src: xbox, size: [628, 865], r: 3, from: [70, -50] },
+  Reading: { src: book, size: [510, 766], r: -4, from: [-70, 50] },
+  Outdoors: { src: yellowstone, size: [1060, 758], r: -3, from: [-70, 60] },
+  Music: { src: airpods, size: [816, 705], r: 4, from: [70, 60] },
 };
 
 // The phone number stays off this page.
@@ -253,7 +253,7 @@ export default function Poster() {
               );
             })}
           </ul>
-          <p className="credit">The circuit board is from my SmartBin. The book cover is an original design, not the publisher's.</p>
+          <p className="credit">The circuit board is from my SmartBin. The photo is Grand Prismatic Spring, by the Fairy Falls trail. The book cover is an original design, not the publisher's.</p>
         </section>
       </main>
 
@@ -272,10 +272,8 @@ export default function Poster() {
         <a className="link" href="/ide/">Open in editor</a>
         <p className="credit">
           Photos, cropped, cut out or combined with event logos:{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:New_Jersey_Institute_of_Technology_(NJIT)_(55183932558).jpg">NJIT</a> by Ajay Suresh and{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Xbox_Series_X_mit_Controller_(transparent_background).png">Xbox</a> by Der. Bellemer (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Tennis_racket.jpg">racket</a> by Timothy Takemoto and{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:23551-raspberry-pi-5.jpg">Raspberry Pi</a> by SparkFun (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). <a href="https://commons.wikimedia.org/wiki/File:Capital_Wheel_at_National_Harbor,_Maryland,_USA.jpg">Capital Wheel</a> by MamaGeek and <a href="https://commons.wikimedia.org/wiki/File:Alt-Berg_Defenders_8528.jpg">boots</a> by Ashley Pomeroy, cut-outs shared under the same license (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). The rest are public domain or free stock. Logos belong to their organizations.
+          <a href="https://commons.wikimedia.org/wiki/File:New_Jersey_Institute_of_Technology_(NJIT)_(55183932558).jpg">NJIT</a> by Ajay Suresh (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:23551-raspberry-pi-5.jpg">Raspberry Pi</a> by SparkFun (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). <a href="https://commons.wikimedia.org/wiki/File:Capital_Wheel_at_National_Harbor,_Maryland,_USA.jpg">Capital Wheel</a> by MamaGeek, cut-out shared under the same license (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). The rest are public domain or free stock. Logos belong to their organizations.
         </p>
       </footer>
     </>

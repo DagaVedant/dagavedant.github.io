@@ -212,9 +212,10 @@ footer ul { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-bottom: 32px; 
 footer li a { display: inline-flex; align-items: center; gap: 0.3em; font-size: clamp(32px, 4vw, 56px); font-weight: 800; font-stretch: 75%; }
 footer svg { width: 0.75em; height: 0.75em; fill: currentColor; }
 
-/* the wave film */
+/* the wave film: the section is tall, its picture stays put while you scroll through it */
 .wave { padding: 0; background: var(--sea); }
-.film { position: relative; height: 100svh; min-height: 320px; overflow: hidden; }
+.wave.plays { height: 350svh; }
+.film { position: sticky; top: 0; height: 100svh; min-height: 320px; overflow: hidden; }
 .film > img, .film canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .film > img { object-position: 60% 42%; }
 .film canvas { visibility: hidden; }
