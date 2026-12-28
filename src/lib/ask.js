@@ -31,7 +31,7 @@ const TOPICS = [
   {
     test: /\b(lead|leads|leadership|volunteer\w*|teach\w*|mentor\w*|4-?h|club)\b/,
     files: ["leadership"],
-    text: (d) => list(d.leadership.map((l) => `${l.role}, ${l.org} (${l.period})`)),
+    text: (d) => list(d.leadership.map((l) => `${l.role}, ${l.org}${l.period ? ` (${l.period})` : ""}`)),
   },
   {
     test: /\b(hobby|hobbies|fun|tennis|music|reading|gaming|outside)\b/,

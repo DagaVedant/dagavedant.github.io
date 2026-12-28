@@ -1,0 +1,122 @@
+# Poster portfolio - spec
+
+Status: built 2026-12-28, not deployed. Agreed in interview 2026-12-27. No deadline.
+
+## Goal
+
+A showpiece front page that impresses recruiters and hackathon/dev people,
+with niche animation and nothing that looks AI-made. Still scannable.
+
+## Sites
+
+| URL | Content |
+|---|---|
+| `dagavedant.github.io/` | New poster site |
+| `dagavedant.github.io/ide/` | Current VS Code site, unchanged |
+
+- One Vite project, two HTML entry points. Poster code in `src/poster/`.
+- Poster reads the existing `portfolio-data.js` and repo JSON.
+- Poster has an "open in editor" button; the editor links back.
+
+## Look
+
+- Bold poster: huge edge-to-edge type, one accent, lots of empty space.
+- Color: ocean from the photo, with the sea hero (mockup 4, chosen).
+- Banned: purple/blue gradients, glassmorphism, HUD corner brackets, pulsing
+  dots, repeated icon cards, centered-everything, emoji markers.
+
+## Page, top to bottom
+
+1. **Hero** - giant name, photo, one line, contact links. Line: "Sophomore
+   building things that win hackathons."
+2. **Projects** - seven big: SmartBin, Helios, PulseFlow-AI, Not Going To Be
+   Late To School, Infralert, MiniPad, DumpGuard NJ. The four with CAD gather
+   out of code, then explode into labeled parts in their own row. The rest in
+   a compact list.
+3. **Wave film** - see below.
+4. **Awards** - real recognitions only. A 3D gold medal for 1st in the nation.
+5. **Teaching and 4-H** - 600+ volunteer hours, IoT classes. The official 4-H
+   emblem (from nc4h.ces.ncsu.edu/4h-brand/downloads), unaltered and at least
+   256 px wide so its "18 USC 707" line stays readable.
+6. **Skills and resume** - tech list, resume download.
+7. **Hobbies** - cut-outs float in from the corners on scroll.
+8. **Contact** - email, GitHub, Devpost, LinkedIn
+   (linkedin.com/in/vedantdaga04). No phone number.
+
+## Wave film (replaced the 3D surf race, 2026-12-28)
+
+- Real footage of a surfer in a barrel, by Luke Cromwell
+  (pexels.com/video/30346347, Pexels License: free to use and edit, credit
+  optional; we credit it on the page). Graded slightly toward navy and teal.
+- Scrolling plays it, scrolling back rewinds it. The section is 350svh tall with
+  the picture pinned.
+- "1st in the nation" stands in the sky behind the lip and sinks behind the wave;
+  "Best AI/ML, twice" rises as the surfer comes out.
+- Each file holds the picture on top and a mask of the water below it
+  (30-70% of the picture's height). `wave.mp4` is for wide screens, `wave-tall.mp4`
+  for phones, `wave.webp` is the still.
+- Reduced motion, data saver, no WebGL or a failed download: the still, with the
+  words as text.
+- Why not 3D water: rebuilt twice, never passed for real.
+
+## Animation
+
+| Effect | Where |
+|---|---|
+| Liquid wipe: cursor reveals circuit traces (SmartBin PCB) surrounded by real source code; the sea ripples | Hero photo |
+| Scroll-driven exploded view | Projects with CAD |
+| Project image bursts into characters of its own source, then opens the GitHub repo | Projects |
+| Poster cut-outs fly in from corners | Hobbies |
+
+- Clicking any project goes to its GitHub repo.
+- At most one or two moving things on screen at once.
+- The burst never delays navigation more than 400 ms; no delay by keyboard
+  or for new-tab clicks.
+- `prefers-reduced-motion`: still images, all content visible.
+
+## Phones
+
+Finger drag does the wipe. Lighter 3D models. Same content.
+
+## Spacing
+
+8 px grid. `--pad` (side margin) is 16, 32 or 64 px; `--gap` (above and below a
+section) is 48, 64 or 80 px.
+
+## Images
+
+- Photo: `Desktop/vedant.jpg` only. Make two hero versions to choose from:
+  cut out over the name, and full-bleed sea.
+- Hobbies: free-licensed stock photos turned into poster cut-outs. Ask before
+  downloading; record sources in a credits line.
+- Project images: use repo screenshots; where missing, CAD renders or app
+  screenshots. To be checked.
+
+## Tech
+
+- React and Vite (existing). three / react-three-fiber and framer-motion are
+  already installed.
+- CAD converted once to GLB in `src/poster/assets/models`. Sources:
+  `smartbin/cad/animations.blend` (assembled pose), `HackPHS/step-v6/viewer_meshes.js`,
+  `Hackpad/cad/Assembly.STEP` with `Hackpad/pcb/minipad.step`,
+  `Blare_Stardance_Hardware/CAD/do_not_print/Full Assembly.step`. The keycap CAD
+  has no top face, so one was added; MiniPad borrows those keys. The medal is an
+  original model, not the real award.
+- Hobby photo sources, all CC0: rawpixel 5902842 (tennis), 8718406 (controller),
+  6023251 (boots), 6027566 (books); StockSnap EXCBJA3FFQ by Burst (headphones).
+- The hero sea's wave trains are `WAVES` in `heroWater.js`.
+- 3D loads only when its section is near; hero is readable without it.
+
+## Done when
+
+- Checked at 375 px and 1440 px, by keyboard, with reduced motion on.
+- No console errors; `npm run lint` and `npm run build` pass.
+- `/ide/` works as it does today.
+
+## Order of work
+
+1. Static hero mockups: three colors, two photo versions. **Vedant picks.**
+2. Page layout with real content.
+3. Exploded models.
+4. Liquid wipe, project bursts, hobby cut-outs.
+5. Move VS Code site to `/ide/`, test, review.

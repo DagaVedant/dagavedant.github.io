@@ -28,6 +28,12 @@ import {
   Medal,
   Star,
   Rocket,
+  Trophy,
+  Linkedin,
+  Megaphone,
+  Landmark,
+  Terminal,
+  Wrench,
 } from "lucide-react";
 import TennisBallIcon from "@/components/portfolio/TennisBallIcon";
 
@@ -65,6 +71,12 @@ export const contactLinks = [
     label: "GitHub",
     value: "github.com/DagaVedant",
     href: "https://github.com/DagaVedant",
+  },
+  {
+    icon: Linkedin,
+    label: "LinkedIn",
+    value: "linkedin.com/in/vedantdaga04",
+    href: "https://www.linkedin.com/in/vedantdaga04/",
   },
 ];
 
@@ -118,7 +130,16 @@ export const techCategories = [
   },
   {
     category: "Hardware & IoT",
-    items: ["Arduino", "IoT", "Raspberry Pi", "Embedded Systems"],
+    items: [
+      "Arduino",
+      "ESP32",
+      "Raspberry Pi",
+      "IoT",
+      "Embedded Systems",
+      "CAD",
+      "3D Printing",
+      "Soldering",
+    ],
   },
   {
     category: "Learning Next",
@@ -223,20 +244,56 @@ export const leadershipIntro =
 
 export const leadership = [
   {
+    role: "Teen State Council",
+    org: "New Jersey 4-H",
+    period: "Oct 2026 - Present",
+    details: "",
+    icon: Landmark,
+  },
+  {
+    role: "4-H Ambassador",
+    org: "Mercer County 4-H",
+    period: "Nov 2026 - Present",
+    details: "",
+    icon: Megaphone,
+  },
+  {
+    role: "Secretary",
+    org: "Edison Academy Computer Science Club",
+    period: "Oct 2026 - Present",
+    details: "",
+    icon: Terminal,
+  },
+  {
+    role: "Software Lead",
+    org: "NASA Human Exploration Rover Challenge",
+    period: "2026 - Present",
+    details:
+      "Lead a 6-person team: schematics, part selection, proposal sections and the Design Review presentation to NASA. The 2026 proposal was accepted.",
+    icon: Rocket,
+  },
+  {
+    role: "Mechanical Builder and Drive Team",
+    org: "FRC Team 10600",
+    period: "2026",
+    details:
+      "Built the shooter, indexer and chassis. Champions at Brunswick Eruption 2026 and District Finalists.",
+    icon: Wrench,
+  },
+  {
+    role: "Organizer",
+    org: "Hackathon",
+    period: "",
+    details: "Ran a hackathon with over 70 teens.",
+    icon: Users,
+  },
+  {
     role: "Secretary",
     org: "Robbinsville 4-H Innovation Club",
     period: "2025 - Present",
     details:
       "Previously Head Reporter (2023 - 2025) and Member (2022 - 2023). Teach IoT classes to about 40 students a year (Arduino in 2024-25, ESP32 in 2025-26, Raspberry Pi this year), mentor a team of 6 fellow student teachers, and co-taught a 6-month IoT curriculum over Zoom for students in India.",
     icon: Users,
-  },
-  {
-    role: "Lead",
-    org: "4-H Curriculum Redesign",
-    period: "2024 - Present",
-    details:
-      "Moved lessons from lectures to detailed slideshows, wrote the slideshow structure guide incoming student teachers use, and helped set up peer teaching.",
-    icon: BookOpen,
   },
   {
     role: "Co-founder & Teacher",
@@ -315,6 +372,13 @@ export const hobbies = [
 
 export const recognitions = [
   {
+    icon: Trophy,
+    title: "1st in the Nation: 4-H AI in Agriculture Challenge",
+    description:
+      "First place nationally, ages 16 to 18, for HydroLeaf, an AI plant health checker for a hydroponic tower. It detects disease and nutrient deficiency from a photo with 98% accuracy.",
+    year: "2026",
+  },
+  {
     icon: Medal,
     title: "3rd Place: TSA TEAMS Nationals",
     description:
@@ -340,9 +404,8 @@ export const recognitions = [
   },
   {
     icon: Globe,
-    title: "Honorable Mention: ILMUNC",
-    description:
-      "Recognized at the Ivy League Model United Nations Conference.",
+    title: "Honorable Mention: ILMUNC and SOCHUM at PMUNC",
+    description: "Model United Nations.",
     year: "2026",
   },
   {
@@ -367,6 +430,11 @@ export const recognitions = [
     icon: Bot,
     title: "VEX IQ World Championship",
     description: "Qualified for and competed at the VEX IQ World Championship.",
+    year: "2025",
+  },
+  {
+    icon: Award,
+    title: "Future AI Leader Award: 4-H",
     year: "2025",
   },
   {

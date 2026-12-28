@@ -18,5 +18,12 @@ export default defineConfig({
     // Per-repo source chunks are dynamically imported; keep them as separate
     // files so opening one repo does not pull the other ten.
     chunkSizeWarningLimit: 900,
+    // Two sites: the poster page at / and the editor at /ide/.
+    rollupOptions: {
+      input: {
+        poster: path.resolve(__dirname, 'index.html'),
+        ide: path.resolve(__dirname, 'ide/index.html'),
+      },
+    },
   },
 })

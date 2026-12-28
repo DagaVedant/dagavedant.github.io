@@ -126,6 +126,9 @@ export default function TitleBar() {
       </div>
 
       <div className="flex flex-none items-center gap-1">
+        <a href="/" className="flex h-6 items-center whitespace-nowrap rounded-[3px] px-2 text-[12px] text-vs-descr hover:bg-white/10 hover:text-vs-text">
+          Poster site
+        </a>
         <span className="hidden items-center gap-1 pr-2 lg:flex">
           {layout("left", ide.sidebarVisible, "view.sidebar", "Toggle primary side bar")}
           {layout("panel", ide.panelOpen, "view.panel", "Toggle panel")}

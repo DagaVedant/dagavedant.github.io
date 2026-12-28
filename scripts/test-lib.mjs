@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { findFile, lookup, runCommand } from "../src/lib/shell.js";
 import { NO_ANSWER, answer } from "../src/lib/ask.js";
 import { encodeText, withEol } from "../src/lib/encode.js";
+import { place } from "../src/poster/waveFilm.js";
 
 const files = [
   { id: "about", name: "about.md" },
@@ -27,5 +28,9 @@ assert.equal(answer("zzz", askData).text, NO_ANSWER);
 assert.equal(withEol("a\r\nb\nc", "CRLF"), "a\r\nb\r\nc");
 assert.deepEqual([...encodeText("A", "UTF-16 LE")], [0xff, 0xfe, 0x41, 0]);
 assert.deepEqual([...encodeText("A", "UTF-8 with BOM")], [0xef, 0xbb, 0xbf, 0x41]);
+
+// the wave film: words stand at the start, are both behind the wave in between, and swap by the end
+assert.deepEqual([place(-1).film, place(0).film, place(1).film, place(2).film], [0, 0, 1, 1]);
+assert.deepEqual([place(0).sunk, place(0.49).sunk, place(1).sunk], [[0, 1], [1, 1], [1, 0]]);
 
 console.log("lib tests passed");

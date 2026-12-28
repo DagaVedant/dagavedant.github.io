@@ -41,7 +41,7 @@ ${leadershipIntro}
 
 ${leadership
   .map((l) => {
-    const head = `## ${l.role}\n\n**${l.org}** · \`${l.period}\``;
+    const head = `## ${l.role}\n\n**${l.org}**${l.period ? ` · \`${l.period}\`` : ""}`;
     const body = l.details ? `\n\n${l.details}` : "";
     const points =
       Array.isArray(l.points) && l.points.length
