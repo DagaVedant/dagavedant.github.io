@@ -399,6 +399,7 @@ export const recognitions = [
   {
     icon: Zap,
     title: "Top 10 Overall: MakeNJIT",
+    description: "For RouteZero.",
     year: "2026",
   },
   {

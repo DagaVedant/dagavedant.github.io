@@ -58,7 +58,7 @@ const PRINTS = {
   "TSA TEAMS Nationals": { src: tsa, medal: medalTsa, where: "National Harbor, Maryland" },
   HackJPS: { src: hack, medal: medalAi, project: "PulseFlow AI", where: "And in 2025 for VeggieBuddy" },
   "Edison Academy Tech Expo": { src: expo, medal: medalExpo, project: <>Garden<wbr />Buddy</>, where: "Edison, New Jersey" },
-  MakeNJIT: { src: njit, where: "Newark, New Jersey" },
+  MakeNJIT: { src: njit, project: "RouteZero", where: "Newark, New Jersey" },
   "ILMUNC and SOCHUM at PMUNC": { src: mun, where: "Run by students at Penn and Princeton" },
   "VEX IQ World Championship": { src: vex, where: "Dallas, Texas" },
 };

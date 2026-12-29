@@ -123,6 +123,7 @@ section) is 48, 64 or 80 px.
   original model, not the real award.
 - Hobby photos, all Unsplash License (free, no credit needed): Xbox DPOdCl4bGJU, racket
   8E1Yplw6Hho, AirPods Pro fGCcqDGGI-8, Grand Prismatic Spring _3MkVwpRXcI. Raspberry Pi 5 by SparkFun (CC BY 2.0).
+- RouteZero's logo comes from its own Devpost page, Edison Academy's from eams.mcmsnj.net.
 - Award posters: NJIT by Ajay Suresh (CC BY 4.0); Capital Wheel by Johnny
   Silvercloud (CC BY-SA 2.0); Dallas by Raysonho, Princeton by Daderot (both CC0); the rest are Vedant's own.
 - 3D loads only when its section is near; hero is readable without it.
