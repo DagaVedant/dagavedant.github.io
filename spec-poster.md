@@ -57,8 +57,8 @@ with niche animation and nothing that looks AI-made. Still scannable.
   12 s loop. `sea.mp4` for wide screens, `sea-tall.mp4` for phones, `sea.webp` the still.
 - Water on the glass (`drops.js`): beads cling, heavy drops break loose and run in
   fits and starts, leaving beads behind.
-- Photo sources and licenses are credited in the footer. The book cover is our own
-  design, because the publisher's art is copyrighted.
+- Photo sources and licenses are credited in the footer. The book cover is the
+  real one from an image the user supplied; the art belongs to Penguin and its artist.
 
 ## Wave film (replaced the 3D surf race, 2026-12-28)
 

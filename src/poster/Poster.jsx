@@ -40,7 +40,7 @@ const CUTOUTS = {
   Tinkering: { src: board, size: [922, 877], r: -5, from: [-70, -60] },
   Tennis: { src: racket, size: [1000, 1153], r: 0, from: [70, -70] },
   Gaming: { src: xbox, size: [628, 865], r: 3, from: [70, -50] },
-  Reading: { src: book, size: [510, 766], r: -4, from: [-70, 50] },
+  Reading: { src: book, size: [594, 861], r: -4, from: [-70, 50] },
   Outdoors: { src: yellowstone, size: [1060, 758], r: -3, from: [-70, 60] },
   Music: { src: airpods, size: [816, 705], r: 4, from: [70, 60] },
 };
@@ -253,7 +253,7 @@ export default function Poster() {
               );
             })}
           </ul>
-          <p className="credit">The circuit board is from my SmartBin. The photo is Grand Prismatic Spring, by the Fairy Falls trail. The book cover is an original design, not the publisher's.</p>
+          <p className="credit">The circuit board is from my SmartBin. The photo is Grand Prismatic Spring, by the Fairy Falls trail. The Inheritance Games cover belongs to Penguin and its artist.</p>
         </section>
       </main>
 
